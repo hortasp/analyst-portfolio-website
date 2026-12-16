@@ -28,6 +28,19 @@ if [[ ! -d "${REPO}/.git" ]]; then
   exit 1
 fi
 
+# uv is installed for root in bootstrap; ensure deploy can find it.
+export PATH="/usr/local/bin:${HOME}/.local/bin:${PATH}"
+UV_BIN="$(command -v uv || true)"
+if [[ -z "${UV_BIN}" ]]; then
+  echo "uv not found on PATH. As root: curl -LsSf https://astral.sh/uv/install.sh | sh && ln -sf /root/.local/bin/uv /usr/local/bin/uv" >&2
+  exit 1
+fi
+
+if [[ ! -d "${DATA_DIR}" ]]; then
+  echo "Missing ${DATA_DIR}. Run install-env.sh for ENV_NAME=${ENV_NAME} as root first." >&2
+  exit 1
+fi
+
 mkdir -p "${RELEASES}" "${DATA_DIR}"/{media,cache,static}
 
 if [[ ! -d "${RELEASE}" ]]; then
@@ -38,11 +51,11 @@ fi
 
 cd "${RELEASE}"
 if [[ ! -d .venv ]]; then
-  uv venv .venv
+  "${UV_BIN}" venv .venv
 fi
 # shellcheck disable=SC1091
 source .venv/bin/activate
-uv sync --frozen --no-dev
+"${UV_BIN}" sync --frozen --no-dev
 set -a
 # shellcheck disable=SC1090
 source "/etc/${APP_NAME}/${ENV_NAME}.env"

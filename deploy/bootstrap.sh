@@ -45,10 +45,12 @@ apt-get install -y --no-install-recommends \
 # Optional hardening packages — install if missing, do not reconfigure UFW by default.
 apt-get install -y --no-install-recommends fail2ban ufw || true
 
-if ! command -v uv >/dev/null; then
+# Install uv system-wide so the deploy user can run deploy.sh.
+if [[ ! -x /usr/local/bin/uv ]]; then
   curl -LsSf https://astral.sh/uv/install.sh | sh
   ln -sf /root/.local/bin/uv /usr/local/bin/uv
 fi
+command -v uv >/dev/null || { echo "uv install failed" >&2; exit 1; }
 
 mkdir -p /var/www/certbot
 

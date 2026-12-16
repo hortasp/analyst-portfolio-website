@@ -70,7 +70,9 @@ Save each file’s `ADMIN_URL`.
 
 5. Deploy code + start services:
 
-`portfolio@*` will fail until the first deploy creates `/opt/portfolio/current-*`. Read the SHA as `deploy` (or mark the repo safe) so it is not empty:
+`portfolio@*` will fail until the first deploy creates `/opt/portfolio/current-*`.  
+`uv` must be on the system PATH (`/usr/local/bin/uv`); bootstrap links it there.  
+Read the SHA as `deploy` (or mark the repo safe) so it is not empty:
 
 ```bash
 sudo git config --system --add safe.directory /opt/portfolio/repo

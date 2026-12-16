@@ -43,15 +43,14 @@ fi
 # shellcheck disable=SC1091
 source .venv/bin/activate
 uv sync --frozen --no-dev
-export DJANGO_SETTINGS_MODULE=config.settings.prod
-export DATA_DIR
 set -a
 # shellcheck disable=SC1090
 source "/etc/${APP_NAME}/${ENV_NAME}.env"
 set +a
-# Prefer DATA_DIR from the env file when present.
+# Prefer values from the env file (staging uses config.settings.staging + DEBUG).
 DATA_DIR="${DATA_DIR:-/var/lib/${APP_NAME}/${ENV_NAME}}"
 export DATA_DIR
+export DJANGO_SETTINGS_MODULE="${DJANGO_SETTINGS_MODULE:-config.settings.prod}"
 
 PREVIOUS="$(readlink -f "${CURRENT}" || true)"
 if [[ -x "${RELEASE}/deploy/backup.sh" ]]; then

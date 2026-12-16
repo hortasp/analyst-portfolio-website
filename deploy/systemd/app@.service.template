@@ -20,8 +20,7 @@ User=deploy
 Group=deploy
 WorkingDirectory=/opt/${APP_NAME}/current-%i
 EnvironmentFile=/etc/${APP_NAME}/%i.env
-Environment=DJANGO_SETTINGS_MODULE=config.settings.prod
-Environment=DATA_DIR=/var/lib/${APP_NAME}/%i
+# DJANGO_SETTINGS_MODULE and DATA_DIR come from the env file (prod vs staging).
 RuntimeDirectory=${APP_NAME}-%i
 RuntimeDirectoryMode=0755
 ExecStart=/opt/${APP_NAME}/current-%i/.venv/bin/gunicorn config.wsgi:application \

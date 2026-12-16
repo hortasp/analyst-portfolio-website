@@ -34,6 +34,13 @@ server {
     auth_basic "Staging";
     auth_basic_user_file ${HTPASSWD_FILE};
 
+    # Deploy / monitoring probes — no browser password prompt.
+    location = /healthz {
+        auth_basic off;
+        include proxy_params;
+        proxy_pass http://${APP_NAME}_${ENV_NAME}_gunicorn;
+    }
+
     client_max_body_size 30m;
 
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;

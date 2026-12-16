@@ -99,7 +99,31 @@ set -a; source /etc/portfolio/staging.env; set +a
 .venv/bin/python manage.py createsuperuser
 ```
 
-Staging nginx uses **HTTP basic auth**; the password is printed the first time `install-env.sh` runs for staging (or set `HTPASSWD_USER` / `HTPASSWD_PASS`).
+### Staging: basic auth + Django DEBUG
+
+Staging is meant to be private:
+
+1. **Nginx HTTP basic auth** (`.htaccess`-style) via `staging.conf.template` and `/etc/portfolio/staging.htpasswd`.  
+   Password is printed the first time `install-env.sh` runs for staging (or set `HTPASSWD_USER` / `HTPASSWD_PASS`).  
+   Reset later: `sudo htpasswd /etc/portfolio/staging.htpasswd staging`  
+   `/healthz` is exempt so deploy health checks still work without credentials.
+2. **`DJANGO_SETTINGS_MODULE=config.settings.staging`** → `DEBUG=True` and `SITE_NOINDEX=true`, still behind TLS + basic auth.  
+   Production keeps `config.settings.prod` with `DEBUG=False`.
+
+If staging was bootstrapped before this existed, on the droplet:
+
+```bash
+# Point Django at staging settings
+sudo sed -i 's|^DJANGO_SETTINGS_MODULE=.*|DJANGO_SETTINGS_MODULE=config.settings.staging|' /etc/portfolio/staging.env
+
+# Refresh nginx (basic auth) + htpasswd after pulling this commit into /opt/portfolio/repo
+sudo -i
+export DOMAIN=portfolio-staging.example.com ENV_NAME=staging APP_NAME=portfolio
+# optional: HTPASSWD_USER=staging HTPASSWD_PASS='your-password'
+bash /opt/portfolio/repo/deploy/install-env.sh
+```
+
+Then redeploy staging and `systemctl restart portfolio@staging`.
 
 ## What the scripts do
 

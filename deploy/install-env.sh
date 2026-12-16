@@ -34,10 +34,12 @@ NGINX_AVAILABLE="/etc/nginx/sites-available/${SITE_ID}"
 NGINX_ENABLED="/etc/nginx/sites-enabled/${SITE_ID}"
 HTPASSWD_FILE="/etc/${APP_NAME}/${ENV_NAME}.htpasswd"
 SITE_NOINDEX="false"
+DJANGO_SETTINGS="config.settings.prod"
 NGINX_TEMPLATE="${SCRIPT_DIR}/nginx/site.conf.template"
 
 if [[ "${ENV_NAME}" == "staging" ]]; then
   SITE_NOINDEX="true"
+  DJANGO_SETTINGS="config.settings.staging"
   NGINX_TEMPLATE="${SCRIPT_DIR}/nginx/staging.conf.template"
 fi
 
@@ -66,7 +68,7 @@ fi
 
 if [[ ! -f "${ENV_FILE}" ]]; then
   cat >"${ENV_FILE}" <<EOF
-DJANGO_SETTINGS_MODULE=config.settings.prod
+DJANGO_SETTINGS_MODULE=${DJANGO_SETTINGS}
 DJANGO_SECRET_KEY=$(openssl rand -hex 32)
 DJANGO_ALLOWED_HOSTS=${DOMAIN}
 DJANGO_CSRF_TRUSTED_ORIGINS=https://${DOMAIN}
@@ -89,6 +91,15 @@ EOF
   echo "Created ${ENV_FILE} — edit secrets, then deploy."
 else
   echo "Keeping existing ${ENV_FILE}"
+  # Ensure staging points at the staging settings module (idempotent upgrade).
+  if [[ "${ENV_NAME}" == "staging" ]] && ! grep -q 'config.settings.staging' "${ENV_FILE}"; then
+    if grep -q '^DJANGO_SETTINGS_MODULE=' "${ENV_FILE}"; then
+      sed -i 's|^DJANGO_SETTINGS_MODULE=.*|DJANGO_SETTINGS_MODULE=config.settings.staging|' "${ENV_FILE}"
+    else
+      echo 'DJANGO_SETTINGS_MODULE=config.settings.staging' >>"${ENV_FILE}"
+    fi
+    echo "Updated ${ENV_FILE} → DJANGO_SETTINGS_MODULE=config.settings.staging"
+  fi
 fi
 
 # systemd unit (shared template; instances are @production / @staging)

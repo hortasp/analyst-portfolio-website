@@ -2,7 +2,7 @@
 
 A reusable, self-hosted **portfolio product** for analysts — bilingual CV and case studies, full-text search, Markdown artifacts (charts / tables / resources), and a tool-calling AI assistant grounded in the same published content.
 
-**Repository:** [`pedrocarrerahortas/analyst-portfolio-website`](https://github.com/pedrocarrerahortas/analyst-portfolio-website)
+**Repository:** [`hortasp/analyst-portfolio-website`](https://github.com/hortasp/analyst-portfolio-website)
 
 - Navigable CV (skills, tools, experience, education, stories)
 - Portfolio studies (PDF / HTML / Markdown) with shared artifact blocks

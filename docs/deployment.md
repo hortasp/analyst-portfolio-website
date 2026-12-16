@@ -9,9 +9,8 @@ The layout **coexists with other sites** on the same Ubuntu droplet: each enviro
 | Who | Does |
 | --- | --- |
 | **root** (once) | `bootstrap.sh` / `install-env.sh` — packages, nginx, certs, env files, systemd |
-| **you via sudo** | `portfolio-setup` (first time) / `portfolio-release` (later) |
+| **your sudo login** | `portfolio-setup` (first time) / `portfolio-release` (later) |
 | **deploy** | Owns `/opt/portfolio`, runs gunicorn; GitHub Actions SSHes as this user |
-| **pedro** | Your login — use `sudo` wrappers; don’t run raw deploy guts |
 
 ## Layout on the server
 
@@ -82,11 +81,11 @@ It will:
 Non-interactive example:
 
 ```bash
-ADMIN_USERNAME=pedro ADMIN_PASSWORD='…' ADMIN_EMAIL=you@example.com \
+ADMIN_USERNAME=admin ADMIN_PASSWORD='…' ADMIN_EMAIL=you@example.com \
   sudo -E portfolio-setup staging
 ```
 
-Recreate OTP later: `REPLACE_OTP=1 ADMIN_USERNAME=pedro sudo -E portfolio-setup staging`
+Recreate OTP later: `REPLACE_OTP=1 ADMIN_USERNAME=admin sudo -E portfolio-setup staging`
 
 Django shell / any other management command:
 

@@ -1,7 +1,7 @@
 [project]
-name = "analyst-portfolio"
+name = "analyst-portfolio-website"
 version = "0.1.0"
-description = "A reusable, self-hosted portfolio and CV site for analysts, with full-text search and an AI agent."
+description = "Analyst Portfolio Website — a reusable, self-hosted bilingual portfolio and CV site with search and an AI assistant."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"

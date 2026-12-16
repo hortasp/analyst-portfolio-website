@@ -187,7 +187,7 @@ RATELIMIT_VIEW = "apps.core.views.ratelimited"
 SITE_NOINDEX = env_bool("SITE_NOINDEX", False)
 
 # Always-on attribution for the open-source shell (not admin- or env-configurable).
-PROJECT_SOURCE_URL = "https://github.com/pedrocarrerahortas/analyst-portfolio"
+PROJECT_SOURCE_URL = "https://github.com/pedrocarrerahortas/analyst-portfolio-website"
 PROJECT_SOURCE_AUTHOR = "Pedro Carrera Hortas"
 
 X_FRAME_OPTIONS = "SAMEORIGIN"

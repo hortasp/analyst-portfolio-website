@@ -9,7 +9,7 @@ On a fresh Ubuntu droplet, as root:
 ```bash
 export APP_NAME=portfolio
 export DOMAIN=example.com
-export REPO_URL=git@github.com:you/analyst-portfolio.git
+export REPO_URL=git@github.com:pedrocarrerahortas/analyst-portfolio-website.git
 export ENV_NAME=production
 bash deploy/bootstrap.sh
 ```

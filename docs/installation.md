@@ -9,8 +9,8 @@
 ## Development
 
 ```bash
-git clone <repo-url> analyst-portfolio
-cd analyst-portfolio
+git clone <repo-url> analyst-portfolio-website
+cd analyst-portfolio-website
 cp .env.example .env
 # Set DJANGO_SECRET_KEY to any long random string for local work
 uv sync --group dev

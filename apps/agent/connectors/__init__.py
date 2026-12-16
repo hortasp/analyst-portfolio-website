@@ -10,7 +10,7 @@ from django.utils import timezone
 
 logger = logging.getLogger(__name__)
 
-USER_AGENT = "analyst-portfolio/0.1"
+USER_AGENT = "analyst-portfolio-website/0.1"
 
 
 class Connector:

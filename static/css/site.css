@@ -563,37 +563,51 @@ body.has-search-dock .agent-fab {
   .search-dock__form { max-width: none; }
 }
 
-/* Homepage thin search dock */
+/* Homepage search dock — solid chrome so it reads above page content */
 .search-dock {
   position: fixed; z-index: 55;
   left: 0; right: 0; bottom: 0;
-  padding: 0.45rem 1rem max(0.45rem, env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
-  border-top: 1px solid var(--border);
-  backdrop-filter: blur(8px);
+  padding: 0.55rem 1rem max(0.55rem, env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 2px solid var(--color-primary);
+  box-shadow: 0 -0.6rem 1.25rem color-mix(in srgb, var(--color-text) 8%, transparent);
 }
 .search-dock__form {
   display: flex; gap: var(--space-2); align-items: center;
   max-width: var(--max); margin: 0 auto;
-  height: 2.55rem;
+  height: 2.65rem;
+  padding: 0.2rem;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  border: 1px solid color-mix(in srgb, var(--color-muted) 40%, transparent);
 }
 .search-dock__form input[type="search"] {
-  flex: 1; height: 100%; min-height: 2.55rem; margin: 0;
+  flex: 1; height: 100%; min-height: 2.25rem; margin: 0;
   padding: 0 0.85rem; border-radius: var(--radius);
-  border: 1px solid var(--border); background: var(--color-bg); color: inherit; font: inherit;
+  border: 0; background: transparent; color: inherit; font: inherit;
 }
 .search-dock__form input[type="search"]:focus {
-  outline: none; box-shadow: var(--focus); border-color: color-mix(in srgb, var(--color-primary) 45%, var(--border));
+  outline: none;
+}
+.search-dock__form:focus-within {
+  border-color: color-mix(in srgb, var(--color-primary) 55%, var(--border));
+  box-shadow: var(--focus);
 }
 .search-dock__form button {
-  height: 100%; min-height: 2.55rem; padding-inline: 0.9rem;
+  height: 100%; min-height: 2.25rem; padding-inline: 1rem;
+  background: var(--color-primary); border-color: var(--color-primary); color: #fff;
+  font-weight: 550;
+}
+.search-dock__form button:hover {
+  filter: brightness(1.06); color: #fff; border-color: var(--color-primary);
 }
 .search-dock__results {
   position: absolute; left: 0; right: 0; bottom: 100%;
   max-height: min(50dvh, 22rem); overflow: auto;
   padding: var(--space-3) 1rem var(--space-4);
-  background: var(--color-bg); border-top: 1px solid var(--border);
-  box-shadow: none;
+  background: var(--color-surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -0.4rem 1rem color-mix(in srgb, var(--color-text) 6%, transparent);
 }
 .search-dock__results:empty { display: none; }
 .search-dock__results > * {

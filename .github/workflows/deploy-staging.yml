@@ -16,11 +16,12 @@ concurrency:
 
 jobs:
   deploy:
+    # Opt out with repo variable STAGING_ENABLED=false. (workflow_run uses the
+    # workflow file from the default branch — keep this YAML in sync on main.)
     if: >
+      vars.STAGING_ENABLED != 'false' &&
       (github.event_name == 'workflow_dispatch' ||
-       (github.event.workflow_run.conclusion == 'success' &&
-        github.event.workflow_run.event == 'push')) &&
-      vars.STAGING_ENABLED == 'true'
+       github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     environment: staging
     steps:

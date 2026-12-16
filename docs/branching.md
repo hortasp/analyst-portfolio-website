@@ -10,7 +10,7 @@ feature/* ──PR──► develop ──deploy──► staging
 
 | Branch | Purpose |
 | --- | --- |
-| `develop` | Integration branch. Every push runs CI; if `STAGING_ENABLED=true`, a successful CI run deploys to staging. |
+| `develop` | Integration branch. Every push runs CI; a successful CI run deploys to staging (disable with `STAGING_ENABLED=false`). |
 | `main` | Production. Accepts PRs from `develop` only. A successful CI run deploys to production (GitHub Environment can require your approval). |
 
 ## Protecting the branches
@@ -43,7 +43,7 @@ Repository variables:
 
 | Variable | Meaning |
 | --- | --- |
-| `STAGING_ENABLED` | `true` to deploy develop → staging |
+| `STAGING_ENABLED` | Set to `false` to pause develop → staging deploys (default: deploy) |
 | `APP_NAME` | Defaults to `portfolio` |
 | `STAGING_HEALTH_URL` / `PRODUCTION_HEALTH_URL` | Per-host `/healthz` URLs (staging and production use different hostnames on a shared droplet) |
 

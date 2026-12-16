@@ -40,6 +40,33 @@
     });
   }
 
+  /** Touch / phone UI: Enter should insert a newline. Desktop: Enter sends, Shift+Enter newlines. */
+  function agentComposerUsesNewlineOnEnter() {
+    try {
+      return (
+        window.matchMedia("(pointer: coarse)").matches ||
+        window.matchMedia("(hover: none) and (pointer: coarse)").matches
+      );
+    } catch (e) {
+      return navigator.maxTouchPoints > 0;
+    }
+  }
+
+  function bindAgentComposerSubmit() {
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" || event.isComposing) return;
+      var field = event.target;
+      if (!field || field.tagName !== "TEXTAREA" || field.name !== "question") return;
+      var form = field.closest(".agent-form");
+      if (!form) return;
+      if (agentComposerUsesNewlineOnEnter()) return;
+      if (event.shiftKey) return;
+      event.preventDefault();
+      if (typeof form.requestSubmit === "function") form.requestSubmit();
+      else form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    });
+  }
+
   function startWaitingRotation(el) {
     if (!el) return;
     var text = el.querySelector("[data-agent-waiting-text]");
@@ -115,6 +142,7 @@
     }
 
     bindExamples(document);
+    bindAgentComposerSubmit();
     bindAgentFab();
 
     document.body.addEventListener("htmx:beforeRequest", function (event) {

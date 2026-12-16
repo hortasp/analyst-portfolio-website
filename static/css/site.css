@@ -619,3 +619,49 @@ body.has-search-dock .agent-fab {
 .search-dock__results .search-group:last-child { margin-bottom: 0; }
 .search-dock__results .search-group h2 { margin-top: 0; }
 body.has-search-dock { padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px)); }
+
+/* Full-site splash (maintenance / coming soon) */
+body.splash-page {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.splash {
+  width: min(100% - 2.5rem, 28rem);
+  text-align: center;
+  padding: var(--space-6) 0;
+}
+.splash__brand {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+.splash__message {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--color-text);
+}
+.splash__langs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  font-size: 0.85rem;
+}
+.splash__langs a {
+  color: var(--color-muted);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.splash__langs a[aria-current="true"],
+.splash__langs a:hover {
+  color: var(--color-primary);
+}

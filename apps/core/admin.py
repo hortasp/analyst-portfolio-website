@@ -55,6 +55,16 @@ class SiteSettingsAdmin(SingletonAdminMixin, TranslatableBaseAdmin):
         ),
         (_("Contact"), {"fields": ["contact_email"]}),
         (
+            _("Splash page"),
+            {
+                "fields": ["splash_enabled", "splash_message"],
+                "description": _(
+                    "Replace the public site with a single message. "
+                    "Set the message for each language using the language tabs."
+                ),
+            },
+        ),
+        (
             _("Footer and SEO"),
             {"fields": ["footer_text", "seo_description", "og_image", "analytics_snippet"]},
         ),

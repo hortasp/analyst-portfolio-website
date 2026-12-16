@@ -56,6 +56,14 @@ class SiteSettings(SingletonMixin, Translated, TranslatableModel):
         blank=True,
         help_text=_("Raw HTML inserted in <head> (e.g. a privacy-friendly analytics script)."),
     )
+    splash_enabled = models.BooleanField(
+        _("show splash page"),
+        default=False,
+        help_text=_(
+            "When enabled, visitors see only the splash message instead of the site. "
+            "Admin and health checks stay available."
+        ),
+    )
     translations = TranslatedFields(
         headline=models.CharField(_("headline"), max_length=200, blank=True),
         bio=MarkdownField(_("bio"), blank=True),
@@ -64,6 +72,12 @@ class SiteSettings(SingletonMixin, Translated, TranslatableModel):
         footer_text=models.CharField(_("footer text"), max_length=300, blank=True),
         seo_description=models.CharField(_("SEO description"), max_length=300, blank=True),
         cv_pdf=models.FileField(_("CV (PDF)"), upload_to="cv/", blank=True),
+        splash_message=models.CharField(
+            _("splash message"),
+            max_length=300,
+            blank=True,
+            help_text=_('Shown on the splash page, e.g. "Coming soon" or "Down for maintenance".'),
+        ),
     )
 
     class Meta:

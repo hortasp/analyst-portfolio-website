@@ -8,6 +8,10 @@ Default path is `/admin/` locally; in production set a non-guessable `ADMIN_URL`
 
 1. `createsuperuser` once per environment.
 2. With `ADMIN_REQUIRE_OTP=true`, enroll a TOTP device (`manage.py create_totp_device <username>`) and keep a backup code offline.
+
+### Splash / maintenance page
+
+In **Site settings → Splash page**, enable the splash and set a short message per language (language tabs). While enabled, public pages show only that message (admin, `/healthz`, and static files stay available).
 3. Prefer a long random admin path, HTTPS-only cookies (production settings), and never commit `.env`.
 
 ## Language tabs (django-parler)

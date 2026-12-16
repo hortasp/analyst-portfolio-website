@@ -8,7 +8,7 @@ upstream ${APP_NAME}_${ENV_NAME}_gunicorn {
 }
 
 limit_req_zone $binary_remote_addr zone=${APP_NAME}_${ENV_NAME}_agent:10m rate=10r/m;
-limit_req_zone $binary_remote_addr zone=${APP_NAME}_${ENV_NAME}_contact:10m rate=5r/h;
+limit_req_zone $binary_remote_addr zone=${APP_NAME}_${ENV_NAME}_contact:10m rate=5r/m;
 
 server {
     listen 80;

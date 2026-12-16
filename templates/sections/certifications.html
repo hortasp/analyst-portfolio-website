@@ -1,0 +1,10 @@
+{% load portfolio %}
+<ul class="plain-list">
+  {% for cert in data.certifications %}
+    <li id="cert-{{ cert.slug }}">
+      {% if cert.url %}<a href="{{ cert.url }}" rel="noopener" target="_blank">{{ cert|tr:"name" }}</a>{% else %}{{ cert|tr:"name" }}{% endif %}
+      {% if cert.issuer %}<span class="muted"> · {{ cert.issuer }}</span>{% endif %}
+      {% if cert.date %}<span class="muted"> · {{ cert.date|date:"Y" }}</span>{% endif %}
+    </li>
+  {% endfor %}
+</ul>

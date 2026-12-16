@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n portfolio %}
+
+{% block title %}{{ section.display_label }} · {{ site.owner_name }}{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>{{ section.display_label }}</h1>
+  {% if section|tr:"intro" %}<p class="section-intro">{{ section|tr:"intro" }}</p>{% endif %}
+</header>
+<form method="post" class="form" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <p class="form__errors">{{ form.non_field_errors|striptags }}</p>
+  {% endif %}
+  {% for field in form %}
+    {% if field.name == "website" %}
+      <div class="form__honeypot" aria-hidden="true">{{ field }}</div>
+    {% elif field.name == "form_started" or field.name == "cf_turnstile_response" %}
+      {{ field }}
+    {% else %}
+      <div class="form__row">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+        {{ field }}
+        {% if field.errors %}<p class="form__errors">{{ field.errors|striptags }}</p>{% endif %}
+      </div>
+    {% endif %}
+  {% endfor %}
+  {% if turnstile_site_key %}
+    <div class="form__row form__turnstile">
+      <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-theme="auto"></div>
+    </div>
+  {% endif %}
+  <button type="submit" class="button button--primary">{% translate "Send message" %}</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+{% if turnstile_site_key %}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
+{% endblock %}

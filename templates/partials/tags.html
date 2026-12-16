@@ -1,0 +1,8 @@
+{% load portfolio %}
+{% if tags %}
+<ul class="tag-list{% if compact %} tag-list--compact{% endif %}">
+  {% for tag in tags %}
+    <li><a class="tag" href="{% url 'tag' tag.slug %}">{{ tag.display_name }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}

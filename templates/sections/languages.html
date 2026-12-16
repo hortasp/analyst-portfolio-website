@@ -1,0 +1,6 @@
+{% load portfolio %}
+<ul class="chips{% if not full %} chips--dense{% endif %}">
+  {% for lang in data.spoken_languages %}
+    <li><span class="chip chip--static">{{ lang|tr:"name" }}{% if lang|tr:"level" %} <span class="muted">· {{ lang|tr:"level" }}</span>{% endif %}</span></li>
+  {% endfor %}
+</ul>

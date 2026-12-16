@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@cd9b75c869444447939c7427a068e34621d7b8fd # v5.4.2
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync --frozen --group dev
+
+      - name: Install gettext
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gettext
+
+      - name: Ruff
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Migrations check
+        run: uv run python manage.py makemigrations --check --dry-run
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.test
+          DJANGO_SECRET_KEY: ci-secret-key-not-for-production-use-only
+
+      - name: Compile translations
+        run: uv run python manage.py compilemessages
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.test
+          DJANGO_SECRET_KEY: ci-secret-key-not-for-production-use-only
+
+      - name: Deploy check
+        run: |
+          mkdir -p /tmp/portfolio-ci
+          uv run python manage.py check --deploy
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+          DJANGO_SECRET_KEY: ci-secret-key-not-for-production-use-only-please-replace-in-real-deploys
+          DJANGO_ALLOWED_HOSTS: example.com
+          DJANGO_CSRF_TRUSTED_ORIGINS: https://example.com
+          DATA_DIR: /tmp/portfolio-ci
+          ADMIN_REQUIRE_OTP: "true"
+          SITE_NOINDEX: "false"
+
+      - name: Tests
+        run: uv run pytest --cov=apps --cov-report=term-missing
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.test
+          DJANGO_SECRET_KEY: ci-secret-key-not-for-production-use-only
+
+      - name: Dependency audit
+        run: uv run pip-audit
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@e7141f9d53eec109f5dca87a6d5eaf8702c53285 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

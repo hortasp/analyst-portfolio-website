@@ -1,0 +1,413 @@
+{
+  "site": {
+    "owner_name": "Pedro Carrera Hortas",
+    "contact_email": "",
+    "en": {
+      "headline": "Analytics Engineering · Product Analytics · Product Ownership",
+      "bio": "I work across analytics engineering, product analytics, and product ownership, often inside one role. I build warehouses and metric layers (Python, dbt, SQL) that other people report from, set the definitions and experiments on top of them, and take product scope through launch and into the software. I also design and ship measurement products on my own. A number stays only if it survives a cut: who the user is, what the profit is, what the test actually changed.",
+      "location": "Vigo, Spain",
+      "availability": "Remote-first · Open to relocate · Open to employment or long-term contract",
+      "footer_text": "Pedro Carrera Hortas",
+      "seo_description": "Pedro Carrera Hortas — Analytics Engineering · Product Analytics · Product Ownership"
+    },
+    "es": {
+      "headline": "Ingeniería analítica · Analítica de producto · Product ownership",
+      "bio": "Trabajo entre la ingeniería analítica, la analítica de producto y el product ownership, a menudo dentro del mismo rol. Construyo warehouses y capas de métricas (Python, dbt, SQL) de los que se informa el equipo, defino las métricas y los experimentos que se apoyan en ellas, y llevo el alcance de producto desde el lanzamiento hasta el software. También diseño y publico productos de medición por mi cuenta. Una cifra se queda solo si resiste al desagregarla: quién es el usuario, cuál es el beneficio y qué cambió de verdad el experimento.",
+      "location": "Vigo, España",
+      "availability": "Remoto preferente · Abierto a traslado · Abierto a empleo o contrato de larga duración",
+      "footer_text": "Pedro Carrera Hortas",
+      "seo_description": "Pedro Carrera Hortas — Ingeniería analítica · Analítica de producto · Product ownership"
+    }
+  },
+  "cv_en": {
+    "owner_name": "Pedro Carrera Hortas",
+    "headline": "Analytics Engineering · Product Analytics · Product Ownership",
+    "location": "Vigo, Spain",
+    "availability": "Remote-first · Open to relocate · Open to employment or long-term contract",
+    "bio": "I work across analytics engineering, product analytics, and product ownership, often inside one role. I build warehouses and metric layers (Python, dbt, SQL) that other people report from, set the definitions and experiments on top of them, and take product scope through launch and into the software. I also design and ship measurement products on my own. A number stays only if it survives a cut: who the user is, what the profit is, what the test actually changed.",
+    "skills": [
+      "SQL",
+      "dbt",
+      "Redshift",
+      "Python",
+      "MySQL",
+      "Google Analytics",
+      "Google Ads",
+      "Amplitude",
+      "Tableau",
+      "A/B testing",
+      "Propensity score matching",
+      "Data modeling"
+    ],
+    "languages": [
+      {
+        "name": "Spanish",
+        "level": "native"
+      },
+      {
+        "name": "Galician",
+        "level": "native"
+      },
+      {
+        "name": "English",
+        "level": "fluent / C2"
+      },
+      {
+        "name": "Portuguese",
+        "level": "high"
+      }
+    ],
+    "experiences": [
+      {
+        "organization": "DocPlanner",
+        "role": "Product Analyst",
+        "location": "Spain",
+        "context": "Healthcare marketplace (PL, ES, IT, MX, BR, TR; millions of users). GA in Redshift; readout in Tableau and Amplitude.",
+        "start_date": "2024-01-01",
+        "end_date": null,
+        "achievements": [
+          "Built the first dbt source of truth for marketplace users across web and app, with marts for MAU and retention. Stopped counting web bridge sessions that were inflating non-converting users.",
+          "Built the dbt metrics framework for an organization-wide metric tree: definitions and ownership in seeds, materialized computations, and a country-by-date contract in the marts. Shipped the marketplace metrics, and other analysts added theirs.",
+          "Redefined patient-engagement retention, which had counted a post-install session as a new user even when the install was a login to an existing account. With no holdout available, a propensity-score match showed that profile features had no retention effect.",
+          "Showed that new patients still booked long-tenured doctors, so supply growth was not tracking demand. Brought that breakdown into Spanish country-manager reporting and the monthly business reviews.",
+          "Interview candidates for senior analyst and analytics engineer roles, and mentor new analysts."
+        ]
+      },
+      {
+        "organization": "Centro Ciudadano de Autoevaluación (CCA)",
+        "role": "Founder",
+        "location": "",
+        "context": "Public product: OECD wellbeing frameworks as the measurement model",
+        "start_date": "2025-01-01",
+        "end_date": null,
+        "achievements": [
+          "Defined the metric model from OECD and related wellbeing frameworks, and shipped the product alone: registration, an ETL, and a dashboard on real cohort data."
+        ]
+      },
+      {
+        "organization": "Biblio Inc.",
+        "role": "EU Product Owner & Data Analyst (contractor)",
+        "location": "USA",
+        "context": "Antiquarian marketplace (~12 people). EU launch (ES, DE), including VAT and packaging rules in the product.",
+        "start_date": "2020-01-01",
+        "end_date": "2024-01-01",
+        "achievements": [
+          "Built the analytics warehouse on a blank Ubuntu server and MySQL, with Python jobs on cron from production, Google Analytics, and Google Ads. A buyer id from account id and hashed email made new versus returning and LTV reliable through guest checkout. Gross profit per sale, and ads cost joined to sales, showed profit after discounts and campaign cost.",
+          "Gross-profit reporting showed that discount emails and the loyalty program, which looked sound on orders and revenue, were losing money, including on buyers below zero gross profit. Those outliers became visible only after buyer deduplication. Discount and loyalty rules changed, and marketing moved from coupons toward SEO.",
+          "Built an in-house A/B system with engineering. Middleware assigned the variant and stored it on the order. A Django app reported orders, revenue, gross profit, and new buyers by country and date.",
+          "Rebuilt Google Merchant Center publishing for millions of books under feed quotas, scoring listings so the quota went to the stronger ones. More unique titles did not lift sales. The same sales came from about 80% fewer products computed each day."
+        ]
+      },
+      {
+        "organization": "AbeBooks (Amazon)",
+        "role": "Marketing Specialist",
+        "location": "Germany",
+        "context": "Global paid ads; Spanish-domain content, social, and campaigns",
+        "start_date": "2016-01-01",
+        "end_date": "2019-01-01",
+        "achievements": [
+          "Joined Google Ads cost to sales in SQL and Tableau, so channels could be judged on profit, and set ROAS on customer LTV rather than the first order. Cut retargeting and social. Scaled Shopping for new-buyer volume and keywords for higher LTV."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "degree": "Master in Big Data & Business Analytics",
+        "institution": "IMF Business School & Universidad de Nebrija",
+        "end_date": "2025-01-01"
+      },
+      {
+        "degree": "Licenciatura en Filología Hispánica",
+        "institution": "Universidade de Vigo",
+        "end_date": "2013-01-01"
+      }
+    ]
+  },
+  "cv_es": {
+    "owner_name": "Pedro Carrera Hortas",
+    "headline": "Ingeniería analítica · Analítica de producto · Product ownership",
+    "location": "Vigo, España",
+    "availability": "Remoto preferente · Abierto a traslado · Abierto a empleo o contrato de larga duración",
+    "bio": "Trabajo entre la ingeniería analítica, la analítica de producto y el product ownership, a menudo dentro del mismo rol. Construyo warehouses y capas de métricas (Python, dbt, SQL) de los que se informa el equipo, defino las métricas y los experimentos que se apoyan en ellas, y llevo el alcance de producto desde el lanzamiento hasta el software. También diseño y publico productos de medición por mi cuenta. Una cifra se queda solo si resiste al desagregarla: quién es el usuario, cuál es el beneficio y qué cambió de verdad el experimento.",
+    "skills": [
+      "SQL",
+      "dbt",
+      "Redshift",
+      "Python",
+      "MySQL",
+      "Google Analytics",
+      "Google Ads",
+      "Amplitude",
+      "Tableau",
+      "Tests A/B",
+      "Propensity score matching",
+      "Modelado de datos"
+    ],
+    "languages": [
+      {
+        "name": "Español",
+        "level": "nativo"
+      },
+      {
+        "name": "Gallego",
+        "level": "nativo"
+      },
+      {
+        "name": "Inglés",
+        "level": "fluido / C2"
+      },
+      {
+        "name": "Portugués",
+        "level": "alto"
+      }
+    ],
+    "experiences": [
+      {
+        "organization": "DocPlanner",
+        "role": "Product Analyst",
+        "location": "España",
+        "context": "Marketplace de salud (PL, ES, IT, MX, BR, TR; millones de usuarios). GA en Redshift; Tableau y Amplitude para el análisis.",
+        "start_date": "2024-01-01",
+        "end_date": null,
+        "achievements": [
+          "Construí en dbt la primera fuente de verdad de usuarios del marketplace en web y app, con marts de MAU y retención. Dejé de contar las sesiones bridge de la web, que inflaban usuarios que no convertían.",
+          "Construí en dbt el framework de métricas de un árbol para toda la organización: definiciones y ownership en seeds, cómputos materializados y un contrato por país y fecha en los marts. Publiqué las métricas de marketplace; otros analistas añadieron las suyas.",
+          "Redefiní la retención de patient engagement: contaba como usuario nuevo la sesión posterior a instalar, aunque la instalación fuera el login de una cuenta que ya existía. No había holdout; un propensity score matching mostró que las funciones de perfil no movían la retención.",
+          "Mostré que los pacientes nuevos seguían reservando con médicos de larga permanencia, de modo que el crecimiento de la oferta no acompañaba al de la demanda. Llevé ese desglose al reporting del country manager de España y a las revisiones mensuales de negocio.",
+          "Entrevisto a candidatos para roles de senior analyst y analytics engineer, y mentorizo a los analistas nuevos."
+        ]
+      },
+      {
+        "organization": "Centro Ciudadano de Autoevaluación (CCA)",
+        "role": "Fundador",
+        "location": "",
+        "context": "Producto público: los marcos de bienestar de la OCDE como modelo de medición",
+        "start_date": "2025-01-01",
+        "end_date": null,
+        "achievements": [
+          "Definí el modelo de métricas a partir de los marcos de bienestar de la OCDE y de otros relacionados, y publiqué el producto en solitario: registro, ETL y un dashboard sobre datos reales de cohortes."
+        ]
+      },
+      {
+        "organization": "Biblio Inc.",
+        "role": "EU Product Owner & Data Analyst (contractor)",
+        "location": "EE. UU.",
+        "context": "Marketplace de libros antiguos (~12 personas). Lanzamiento en la UE (ES, DE), incluida la normativa de IVA y de embalaje dentro del producto.",
+        "start_date": "2020-01-01",
+        "end_date": "2024-01-01",
+        "achievements": [
+          "Monté el warehouse de analítica sobre un servidor Ubuntu en blanco y MySQL, con jobs de Python en cron desde producción, Google Analytics y Google Ads. Un buyer id construido con el id de cuenta y el email hasheado dejó fiables las métricas de compradores nuevos y recurrentes, y el LTV, pese a la compra como invitado. El beneficio bruto por venta y el coste de ads unido a las ventas mostraron el beneficio tras descuentos y coste de campaña.",
+          "El reporting de beneficio bruto mostró que los correos de descuento y el programa de fidelización, que parecían sanos en pedidos e ingresos, perdían dinero, también con compradores por debajo de cero. Esos extremos solo aparecieron al deduplicar compradores. Cambiaron las reglas de descuento y de fidelización, y el marketing pasó de los cupones al SEO.",
+          "Construí con ingeniería un sistema interno de tests A/B. El middleware asignaba la variante y la guardaba en el pedido. Una aplicación en Django informaba de pedidos, ingresos, beneficio bruto y nuevos compradores por país y fecha.",
+          "Reconstruí la publicación en Google Merchant Center para millones de libros bajo cuotas de feed, puntuando los listados para que la cuota fuera a los más fuertes. Más títulos únicos no subieron las ventas. Las mismas ventas salieron de cerca de un 80 % menos de productos calculados al día."
+        ]
+      },
+      {
+        "organization": "AbeBooks (Amazon)",
+        "role": "Marketing Specialist",
+        "location": "Alemania",
+        "context": "Paid ads globales; contenido, redes y campañas del dominio español",
+        "start_date": "2016-01-01",
+        "end_date": "2019-01-01",
+        "achievements": [
+          "Uní en SQL y Tableau el coste de Google Ads con las ventas, para juzgar los canales por beneficio, y pasé el ROAS del primer pedido al LTV del cliente. Recorté remarketing y social. Escalé Shopping por el volumen de compradores nuevos y las keywords por un LTV mayor."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "degree": "Máster en Big Data & Business Analytics",
+        "institution": "IMF Business School & Universidad de Nebrija",
+        "end_date": "2025-01-01"
+      },
+      {
+        "degree": "Licenciatura en Filología Hispánica",
+        "institution": "Universidade de Vigo",
+        "end_date": "2013-01-01"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "slug": "how-you-work",
+      "order": 1,
+      "company": "DocPlanner",
+      "tags": [
+        "operating-mode",
+        "tracking"
+      ],
+      "featured": true,
+      "en": {
+        "title": "How you work",
+        "summary": "PA ritual with Product, Engineering, Design + bottleneck follow-up.",
+        "body": "## 60–90s — how the ritual works (memorize)\n\nAt DocPlanner there’s no single central playbook for how a product analyst works with a squad — once you’re assigned to a team, you and Product, Engineering and Design figure out the rituals together.\n\nWhat I set up with my teams looks like this: when a new initiative comes in, I sit with Product to estimate it and agree main KPIs and guardrails. Before design goes to Engineering, Design shares it with me so we can define frontend tracking. I also align with Engineering on backend changes — what needs to be exposed to the analytics database via the data platform, and which fields I need for measurement. Frontend developers and I test the tracking before ship.\n\nAfter launch I produce a first assessment in Tableau or Amplitude, plus ad-hoc analysis if something’s unclear. If not, the reporting is there and the team can self-serve day to day. The point isn’t to own every chart forever — it’s to make measurement part of how the team ships.",
+        "deep_dive": ""
+      }
+    },
+    {
+      "slug": "analytics-from-zero",
+      "order": 2,
+      "company": "Biblio Inc.",
+      "tags": [
+        "warehouse",
+        "builder",
+        "analytics-engineering",
+        "bi"
+      ],
+      "featured": true,
+      "en": {
+        "title": "Analytics from zero",
+        "summary": "Ubuntu + Python/cron warehouse (prod + GA/Mailchimp/Ads) → buyer ID, GP, channel/order joins, Slack PDFs.",
+        "body": "## 60–90s version (memorize) — recommended\n\nAt Biblio there was no analytics warehouse. I asked for an Ubuntu server and built the stack myself: Python jobs on cron that pulled production data into an enriched, anonymized analytics copy, plus jobs that ingested Google Analytics, Mailchimp, and Google Ads from their APIs. Another job rendered PDF reports and posted them into Slack so the company actually saw the numbers every day.\n\nWhat that unlocked mattered more than the pipes. Because of guest checkout we didn’t have a stable buyer id — I built identity from account ids plus hashed emails and deduplication, which made new vs returning, LTV, return rates, and purchase frequency trustworthy. I normalized currency components — card fees, purchase fees, discounts — so we could do gross profit per sale. I joined GA on transaction id to attach landing page and marketing channel at order level, and I joined sales to Google Ads so we could see revenue, cost, and gross profit after campaign costs and discounts — not only platform ROAS.",
+        "deep_dive": "## If they dig\n\n| Capability | How | Why it mattered |\n|------------|-----|-----------------|\n| **Buyer identification** | Account id + hashed email dedup → analytics buyer id | Guest checkout had no buyer id; enabled new/returning, LTV, return rate, frequency |\n| **Gross profit / sale** | Normalize CC fee, purchase fee, discounts, etc. in one currency frame | Revenue-only hid true economics (feeds discount/loyalty story) |\n| **Order-level channel / landing** | Join GA ↔ sales on **transaction id** | Channel and landing page on the order, not only session fluff |\n| **Ads × sales economics** | Join production sales with Google Ads | Aggregated revenue, cost, GP after campaign costs + discounts |\n| **Distribution** | PDF → Slack on a schedule | Management/marketing/product exposure without asking people to open a BI tool |\n\n## If they dig\n\n- **Stack?** MySQL (or whatever you used) on Ubuntu, Python ETL, cron, Tableau for deeper work if asked, Slack PDFs for push reporting. Don’t invent cloud brands you didn’t use.\n- **Anonymization?** Analytics copy stripped/hashed appropriately; reporting used aggregates — one calm sentence.\n- **Mailchimp?** Ingested for marketing context; don’t force it into the 60s unless they ask email.\n- **In-house A/B tool?** Separate bullet on CV — mention only if asked, don’t overload this story.\n- **Impact bridge:** *GP + buyer dedup is what later let us see discount/loyalty losses* → hand off to that ficha."
+      }
+    },
+    {
+      "slug": "brand-awareness-geo-test-null-result",
+      "order": 4,
+      "company": "Biblio Inc.",
+      "tags": [
+        "experimentation",
+        "brand",
+        "null-result",
+        "judgment"
+      ],
+      "featured": false,
+      "en": {
+        "title": "Brand awareness geo test (null result)",
+        "summary": "Spain province split for social brand campaigns → no lift vs control → updated belief on spend/duration needed.",
+        "body": "## 60–90s version (memorize) — recommended\n\nI’ve long wondered whether brand-awareness campaigns pay back in ROAS terms. The hypothesis is that advertising lifts organic and direct sales too — but I never got buy-in for a proper test until Biblio.\n\nI owned the launch of a new domain in a new country, which was a clean test ground. I secured budget for social brand-awareness campaigns in Spain and split provinces: run the campaigns in half, hold out the other half. The groups were balanced geographically and by population and purchasing power. The question was whether the treated provinces would show higher traffic and sales across channels combined versus the control provinces.\n\nWe saw no difference. So under that budget and time horizon, the brand campaigns didn’t move the needle. My updated take isn’t “brand is useless” — it’s that if brand works, it probably needs larger, sustained spend, not a short ROAS-style flight. I haven’t had the chance to run that larger test; I’d be interested to, with eyes open about design and cost. At Biblio, the honest outcome was: don’t expect short brand bursts to show up in combined sales.",
+        "deep_dive": "## If they dig\n\n- **Outcome metric?** Combined traffic and sales across channels (not only social last-click) — looking for halo into organic/direct etc.\n- **Balancing?** Geography + population + purchasing power across treated vs control provinces.\n- **Limits you’ll admit:** possible cross-province spillover; social geo targeting isn’t perfect; limited power if spend/duration were modest — null means “no detectable effect here,” not metaphysical proof.\n- **What did you do after?** Didn’t keep pouring short-flight brand budget expecting ROAS-like proof; treated the result as information for launch marketing mix.\n- **AbeBooks link?** Same open question earlier; no buy-in there. Biblio = first clean shot. Keep to one sentence.\n- **“So you’d never do brand?”** I’d do it if the company accepts brand as a long-horizon bet and we design measurement accordingly — not if they expect performance-ROAS proof from a small flight."
+      }
+    },
+    {
+      "slug": "gross-profit-discounts-loyalty",
+      "order": 5,
+      "company": "Biblio Inc.",
+      "tags": [
+        "warehouse",
+        "gross-profit",
+        "impact",
+        "pricing"
+      ],
+      "featured": true,
+      "en": {
+        "title": "Gross profit, discounts & loyalty",
+        "summary": "Warehouse → GP (not just revenue) → discount/loyalty losing money on outliers → rule changes + less coupon marketing.",
+        "body": "## 60–90s version (memorize) — recommended\n\nAt Biblio I built the analytical database and marts. One thing that unlocked was reporting on **gross profit**, not only revenue — so pricing, discounts, and true unit economics were visible in a way they hadn’t been.\n\nThat fed management dashboards, and it also let me dig into discounts and the loyalty program. On discounts, emails that had historically been judged on orders and revenue were often value-destroying on gross profit. A few large outliers were taking heavy advantage — and that pattern was hard to see before we had buyer deduplication to aggregate across the same customers. We changed the discount rules so those patterns couldn’t keep draining GP.\n\nOn loyalty I saw a similar shape: a small set of buyers placed a lot of orders at gross profit below zero, while many people bought into the program and never used it. Overall profit looked roughly flat, but it wasn’t evenly distributed. We adjusted the program conditions to cut the big losses.\n\nMore broadly we shifted marketing effort away from coupons toward things like SEO, because coupons were adding almost no net value once you looked at gross profit.",
+        "deep_dive": "## If they dig\n\n- **What is GP here?** Revenue minus cost of goods / relevant direct cost in your model — enough to see discount and loyalty damage; don’t invent a full finance taxonomy live.\n- **Dedup?** Production buyer identity was messy; analytical dedup let you see **same buyer** across orders — required for outlier/abuse analysis.\n- **What rules changed?** You **don’t remember the exact levers** — don’t invent. Safe line: *We changed discount and loyalty conditions specifically to stop the GP-negative outlier behavior the analysis showed; I don’t remember the precise implementation detail years later.* Soft maybe only if pressed: *I think there was some form of capping, and we may have moved toward more targeted coupons so heavy users couldn’t use the same offers as everyone else — but I wouldn’t swear to the mechanics.*\n- **Warehouse how?** Point to **Analytics from zero** — don’t rebuild ETL in this answer.\n- **Conflict with marketing?** You replaced a bad KPI (orders/revenue on promo) with GP — same team goal, better scoreboard."
+      }
+    },
+    {
+      "slug": "delivery-rate-domestic-vs-international",
+      "order": 6,
+      "company": "Biblio Inc.",
+      "tags": [
+        "metrics",
+        "disaggregation",
+        "marketplace",
+        "judgment"
+      ],
+      "featured": false,
+      "en": {
+        "title": "Delivery rate — domestic vs international",
+        "summary": "Aggregate delivery rate hid dealers cancelling all international orders → breakdown → outreach or exclude from intl search.",
+        "body": "## 60–90s version (memorize) — recommended\n\nAt Biblio I built delivery-rate reporting so account managers could see outlier dealers and chase errors. The headline metric was overall delivery rate — and some large dealers looked excellent on it.\n\nWhen I broke delivery rate into domestic vs international, a different picture showed up: some of those dealers were effectively cancelling international orders while still looking healthy overall, because domestic volume dominated the average. That was against what they’d agreed to serve, it hurt customers, and it hit our smaller growing markets especially hard — the pain was hidden behind strong domestic numbers.\n\nWe acted in two ways: account managers reached out to push compliance with international obligations, and in some cases we carved exceptions — removing that dealer’s inventory from international search so those orders wouldn’t be placed at all.",
+        "deep_dive": "## If they dig\n\n- **Who used it?** Account managers — outlier/problem detection, not a vanity exec chart only.\n- **Why two remedies?** Fix behavior when possible; if not, **don’t sell the broken promise** internationally (search exclusion).\n- **Link to marketplace PA work?** Same instinct as DocPlanner: challenge a blended metric that averages away the failure (don’t over-force the parallel).\n- **Contract angle?** They’d agreed to serve international — data made the breach pattern visible."
+      }
+    },
+    {
+      "slug": "search-index-metrics-timeouts",
+      "order": 7,
+      "company": "Biblio Inc.",
+      "tags": [
+        "instrumentation",
+        "search",
+        "diagnostics",
+        "product-analytics"
+      ],
+      "featured": false,
+      "en": {
+        "title": "Search index metrics (timeouts)",
+        "summary": "CVR drop dig → search latency/result-count via GA → timeout spike → eng fix → lasting timeout/empty/distribution monitors.",
+        "body": "## 60–90s version (memorize) — recommended\n\nAt Biblio conversion rate dropped and we didn’t have a clear why, so I dug in. That pushed me to finally build something we’d discussed but never prioritized: search-index product metrics — after a user searches, how long until results are served, and how many results come back.\n\nI asked a frontend developer to add Google Analytics tracking for that, then pulled the events through the API into our analytics warehouse. The picture was clear: a spike in timeouts. Engineering investigated the search index, applied fixes, and behavior returned to normal.\n\nAfterward we kept the measurement: timeout ratio, empty-search ratio, and bucket distributions for time-to-results and number of results. That let us catch timeout spikes early a few more times later — not only fix the one incident.",
+        "deep_dive": "## If they dig\n\n- **Why GA?** Fast path with the frontend stack you had; warehouse already ingested GA — pragmatic, not “GA is the best APM.”\n- **What did eng find?** *(Don’t invent.)* You owned detection/monitoring; they owned the index fix — “they investigated and fixed” is enough unless you remember a detail.\n- **Empty search vs timeout?** Separate failure modes you monitored after — empty can be inventory/query; timeout is serve failure.\n- **Link to DocPlanner tracking work?** Same muscle: instrument to diagnose, then leave the metric for the team — don’t force a long parallel."
+      }
+    },
+    {
+      "slug": "in-house-ab-testing-system",
+      "order": 8,
+      "company": "Biblio Inc.",
+      "tags": [
+        "experimentation",
+        "builder",
+        "statistics",
+        "django"
+      ],
+      "featured": true,
+      "en": {
+        "title": "In-house A/B testing system",
+        "summary": "Cookie coinflip in middleware → orders in warehouse → Django analyzer (GP/new buyers, geo, flexible time grains, CI).",
+        "body": "## 60–90s version (memorize) — recommended\n\nAt Biblio I built an in-house A/B system with engineering. In middleware we ran a coinflip, stored the variant in a cookie for the experiment, and wrote that assignment through into the analytical database on the orders table so every order carried the experiment arm.\n\nI also built a Django app to read results. You could pick the metric — orders, revenue, gross profit, or new buyers — plus country and date range. You could also choose the time grain of an observation point: hour, two hours, four hours, or day. High-traffic setups can use finer grains; in smaller countries you need to aggregate daily or the series is too noisy.\n\nThe analysis builds a series of the percentage gap between treatment and control over those time buckets, treats that under a normal model, and compares it to the expected share — usually 0.5 for a fifty-fifty split, but configurable when the experiment isn’t. From that we get an impact estimate and a confidence interval.",
+        "deep_dive": "## If they dig\n\n**What you compute:** Over each time bucket, a **percentage distance / gap** between treatment and control (on the chosen metric). That series is modeled as roughly normal.\n\n**Null / center:** Expected value usually **0.5** when assignment is 50/50 (treatment’s share of the combined mass); if the split isn’t equal, use the actual expected share — don’t hardcode half.\n\n**Output:** Estimated impact + confidence interval for the decision conversation.\n\n**If a stats interviewer pushes:** Acknowledge it’s a **pragmatic internal tool**, not a textbook CUPED/sequential platform. Tradeoff was speed and fit to our warehouse (incl. GP and new buyers) in a small team. Limitations: cookie assignment, multiple testing if you slice heavily, normality assumption on the gap series, power in small geos (hence coarser grains).\n\n**Assignment dig:** Middleware coinflip + cookie so the user stays in arm; persisted on **orders** in analytics for outcome joins.\n\n## If they dig\n\n- **Why not Google Optimize / external?** Control, cost, and metrics we actually cared about (GP, new buyers) already in our warehouse.\n- **One experiment you ran?** *(TODO — optional concrete win/loss. Brand geo test is a different design — province holdout, not this cookie system.)*\n- **SRM / imbalance?** If asked: you’d check realized split vs intended; don’t invent a war story.\n- **Link to warehouse:** Only works cleanly because orders + GP + buyer identity already lived in analytics."
+      }
+    },
+    {
+      "slug": "gmc-scoring-feeds",
+      "order": 9,
+      "company": "Biblio Inc.",
+      "tags": [
+        "gmc",
+        "shopping",
+        "pipelines",
+        "null-ish",
+        "builder"
+      ],
+      "featured": false,
+      "en": {
+        "title": "GMC scoring feeds",
+        "summary": "Scored Merchant Center feeds under quota → same sales, ~80% fewer products computed daily + tunable dials (lift hypothesis weak).",
+        "body": "## 60–90s version (memorize) — recommended\n\nAt Biblio we had millions of books, which made Google Merchant Center / Shopping allocation inefficient under feed quotas. I rebuilt the pipeline that publishes products to Merchant Center with a scoring system.\n\nI created multiple feeds that fit quota shares, maintained by Python pipelines. Configuration lived in JSON so you could change weights or spin up a new feed by assigning it a share of total quota and choosing parameters — scoring for domestic vs international, rare books, pricing, bestsellers, and so on. Some feeds were ISBN-based — only one listing per ISBN — and others were non-ISBN for rare books. The job scored each book per feed only when the book changed, ranked within quota, then applied insert/delete updates to Merchant Center.\n\nThe bet was that cutting duplicate ISBNs would use quota more intelligently, surface more unique titles, and lift sales. That lift didn’t really show up — Google’s delivery still seemed concentrated on a relatively small set of products. What it did deliver was the same sales while cutting about **80%** of the products we had to compute daily, plus real dials to keep optimizing later.",
+        "deep_dive": "## If they dig\n\n- **Architecture:** Score (on change) → rank by feed quota → diff insert/delete to GMC.\n- **Config:** JSON parameters; new feed = quota share + which scoring knobs.\n- **ISBN vs rare:** ISBN feeds enforce uniqueness; rare/non-ISBN feeds keep one-offs that shouldn’t collapse on ISBN.\n- **Why 80%?** Fewer duplicate/low-score SKUs processed and synced daily after ranking under quota.\n- **Would you do it again?** Yes for efficiency and control; sales-lift claim I’d treat as a hypothesis to validate harder next time (holdout feed, pre-registered metric).\n- **CV language:** “book-scoring pipeline to optimize Google Merchant Center bandwidth (prioritize top selection, cut duplicate listings)” — this is that bullet; be honest the win was efficiency/control more than top-line."
+      }
+    },
+    {
+      "slug": "ltv-attribution-paid-ads",
+      "order": 1,
+      "company": "AbeBooks (Amazon)",
+      "tags": [
+        "ltv",
+        "attribution",
+        "paid-ads",
+        "analytics-engineering",
+        "bi",
+        "impact"
+      ],
+      "featured": true,
+      "en": {
+        "title": "LTV & attribution (paid ads)",
+        "summary": "Ads cost + sales pipeline → profit Tableau; LTV model + extended attribution → cut weak channels, scale Shopping/keywords.",
+        "body": "## 60–90s version (memorize) — recommended\n\nAt AbeBooks I owned paid ads, so channel performance was my problem — and we couldn’t even see **profit** properly. Ads cost lived in Google; revenue and sales lived elsewhere. I built the data structures to join them, and a Tableau report so we could look at channel performance on profit, not only on platform metrics.\n\nOn top of that I modeled customer LTV and an extended attribution layer for new-buyer acquisition: if someone had a paid touch and later completed their **first** purchase via organic or direct within our window, we still credited that path. LTV was a practical model — average order value × purchase rate per month × active months — with a churn threshold I set from analysis, and parameters estimated dynamically on a trailing 18-month window.\n\nEven with that more generous attribution, retargeting and social still looked inefficient for acquisition — we cut spend there. Shopping brought a very high share of new buyers but lower LTV than keyword campaigns; we increased investment in both, and we standardized on ROAS that factors LTV, not only the first order.\n\n## LTV — dig version (memorize if technical)\n\n**Formula (revenue LTV for comparison):**  \naverage ticket × sales per month × number of months with sales (active lifetime).\n\n**Churn:** I analyzed how long buyers kept purchasing and set a threshold after which we treated the customer as churned — so “months with sales” isn’t open-ended.\n\n**Calibration:** Applied with a **dynamic** calculation based on the **trailing 18 months**, so rates reflected recent behavior rather than a frozen lifetime assumption.\n\n**If they ask profit vs LTV:** The **profit report** is cost joined to revenue at channel level. **LTV** enriched how we valued an acquired buyer in ROAS. Related, not the same object.\n\n**If they push “why not discounted cash flow / margin LTV?”:** For channel ranking we needed something buildable and comparable in SQL/Tableau; this beat first-order ROAS. Happy to discuss richer LTV now — that was the right tool for that stack and decision.",
+        "deep_dive": "## If they dig\n\nSame extended new-buyer attribution on **landing pages** so merchandising/SEO content could get credit when a visit assisted a later first purchase (return via organic/direct within about a week).\n\n**One line:** Don’t let last-click erase the touch that started the buyer.\n\n## If they dig\n\n- **Stack?** Joined Google Ads cost to internal sales/revenue; modeled in SQL-ish pipelines; Tableau for profit + decision reporting.\n- **Attribution window?** ~**a week** on the CV landing-page example; “defined short window” is fine live.\n- **Why cut retargeting if it assists?** Even with extended credit it lost to alternatives on LTV-aware acquisition — opportunity cost.\n- **Shopping vs keywords?** Shopping: new-buyer **volume**; keywords: better **LTV**. Funded both; cut what failed the bar.\n- **18 months?** Trailing window for estimating the LTV inputs dynamically — not “only look at 18 months of customers and stop.”"
+      }
+    },
+    {
+      "slug": "millennials-study-proxy-via-paid-ads",
+      "order": 2,
+      "company": "AbeBooks (Amazon)",
+      "tags": [
+        "measurement",
+        "proxy",
+        "research",
+        "impact"
+      ],
+      "featured": false,
+      "en": {
+        "title": "Millennials study (proxy via paid ads)",
+        "summary": "No age on orders → under-30 brand-ads proxy vs brand ads excluding that age → Design/Product kept the report as reference.",
+        "body": "## 60–90s version (memorize) — recommended\n\nAt AbeBooks leadership wanted to grow with millennials, but we didn’t collect age on orders — so we couldn’t count them or describe how they bought.\n\nI partnered with a colleague: she ran the qualitative side with in-situ interviews; I owned the quantitative side. My approach was to create a proxy inside brand paid ads. We ran two campaign tracks in parallel: one targeted under-30 with Google’s age targeting; the other was brand paid ads in the same period that **excluded** that age segment. So both groups were brand-ads clickers — the difference was the age targeting.\n\nThat under-30 track gave us a workable younger cohort to study without age on the order form. Compared with the excluded-age brand-ads control, the pattern that stood out: shorter sessions, but more clicks and more pages — denser, faster browsing — plus other conversion-related metrics we put in the report.\n\nWe published a millennials insights report. It didn’t move revenue the next week. What we got was strong feedback from Design and Product — they kept the document as a reference for how they thought about that segment. I can’t point to one specific feature that cites it, and I won’t pretend I can; the value was giving teams an evidence-based picture they didn’t have before.",
+        "deep_dive": "## If they dig\n\n- **Is the proxy biased?** Yes possible — targeting isn’t perfect identity. That’s why we treated it as a directional cohort for product learning, not as a census of millennials.\n- **What exactly was the control?** Users who clicked brand paid-ads campaigns in the **same period**, but on the track that **excluded** the under-30 segment — not the whole site, not random traffic.\n- **Why that control?** Keeps channel comparable (both brand paid ads) so the contrast is mostly the age split, not brand-ads users vs organic/email/etc.\n- **What did Design/Product change?** I don’t have a traced feature. Feedback was very positive; they said they’d keep the report as a reference. That’s the honest impact line — don’t invent a ship.\n- **If they push “so no impact?”** Impact here is closing an information gap for teams that ship UX and campaigns. Not every useful analysis has a P&L line the next quarter.\n- **Why brand ads, not a survey?** We needed behavioral data on the real site; ads gave us a traffic instrument we already controlled.\n- **Link to LTV story?** Separate: this is research/proxy; LTV is spend optimization. Don’t merge unless they ask how ads + analytics connected."
+      }
+    }
+  ]
+}

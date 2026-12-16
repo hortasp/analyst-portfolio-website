@@ -1,0 +1,8 @@
+{% load i18n agent_tags %}
+<div class="agent-exchange" data-agent-exchange>
+  <div class="agent-bubble agent-bubble--user"><div class="agent-bubble__text">{{ question }}</div></div>
+  <div class="agent-bubble agent-bubble--assistant" data-agent-answer>
+    <div class="agent-bubble__text">{{ answer|render_answer }}</div>
+    {% include "agent/_tool_chips.html" with tools=answer.tool_calls.all %}
+  </div>
+</div>

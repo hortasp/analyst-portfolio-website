@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n portfolio %}
+
+{% block body_class %}has-search-dock{% endblock %}
+
+{% block content %}
+<section class="hero hero--compact">
+  {% icon "ornament" "hero__ornament" %}
+  <div class="hero__main">
+    {% if site.avatar %}<img class="hero__avatar" src="{{ site.avatar.url }}" alt="{{ site.owner_name }}">{% endif %}
+    <div>
+      <h1 class="hero__name">{{ site.owner_name }}</h1>
+      {% if site|tr:"headline" %}<p class="hero__headline">{{ site|tr:"headline" }}</p>{% endif %}
+      <p class="hero__meta">
+        {% if site|tr:"location" %}<span>{{ site|tr:"location" }}</span>{% endif %}
+        {% if site|tr:"availability" %}<span>{{ site|tr:"availability" }}</span>{% endif %}
+      </p>
+    </div>
+  </div>
+  {% if site|tr:"bio" %}<div class="hero__bio prose">{{ site|tr:"bio"|markdown }}</div>{% endif %}
+  <div class="hero__actions">
+    {% with cv=site|tr:"cv_pdf" %}{% if cv %}<a class="button button--primary" href="{{ cv.url }}" download>{% translate "Download CV (PDF)" %}</a>{% endif %}{% endwith %}
+    {% if "contact" in visible_sections %}<a class="button" href="{% url 'contact' %}">{% translate "Get in touch" %}</a>{% endif %}
+    {% for link in social_links %}<a class="button button--ghost" href="{{ link.url }}" rel="me noopener" target="_blank">{{ link.label }}</a>{% endfor %}
+  </div>
+</section>
+
+<!-- <section class="explore explore--compact">
+  {% if tags %}
+    <div class="tag-cloud" aria-label="{% translate 'Topics' %}">
+      {% for tag in tags %}<a class="tag" href="{% url 'tag' tag.slug %}">{{ tag.display_name }} <span class="tag__count">{{ tag.count }}</span></a>{% endfor %}
+      {% if tags_more %}<a class="tag tag--more" href="{% url 'search' %}" title="{% translate 'More topics' %}">…</a>{% endif %}
+    </div>
+  {% endif %}
+  <nav class="section-index" aria-label="{% translate 'Sections' %}">
+    {% for item in sections %}<a href="#section-{{ item.section.key }}">{{ item.section.display_label }}</a>{% endfor %}
+  </nav>
+</section> -->
+
+{% for item in sections %}
+  <section id="section-{{ item.section.key }}" class="home-section home-section--compact home-section--{{ item.section.key }}">
+    <header class="home-section__header">
+      <h2>{{ item.section.display_label }}</h2>
+      {% if item.section.key != "languages" and item.section.key != "certifications" %}
+        <a class="home-section__more" href="{{ item.section.get_absolute_url }}">{% translate "View all" %} →</a>
+      {% endif %}
+    </header>
+    {% include item.template with data=item.data sec=item.section full=False %}
+  </section>
+{% endfor %}
+{% endblock %}
+
+{% block after_footer %}
+{% include "partials/search_dock.html" %}
+{% endblock %}

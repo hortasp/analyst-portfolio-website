@@ -1,0 +1,77 @@
+{% load i18n static portfolio %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}" data-theme="{{ theme.default_mode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.owner_name }}{% if site|tr:"headline" %} · {{ site|tr:"headline" }}{% endif %}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site|tr:'seo_description' }}{% endblock %}">
+  {% if site_noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <meta property="og:title" content="{% block og_title %}{{ site.owner_name }}{% endblock %}">
+  <meta property="og:type" content="website">
+  {% if site.og_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ site.og_image.url }}">{% endif %}
+  {% if theme.favicon %}
+    <link rel="icon" href="{{ theme.favicon.url }}">
+  {% else %}
+    <link rel="icon" href="{% static 'brand/favicon-32.png' %}" sizes="32x32" type="image/png">
+    <link rel="icon" href="{% url 'favicon' %}?c={{ theme.primary_color|cut:'#' }}{{ theme.accent_color|cut:'#' }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{% static 'brand/apple-touch-icon.png' %}">
+  {% endif %}
+  {% get_available_languages as LANGUAGES %}
+  {% for code, name in LANGUAGES %}<link rel="alternate" hreflang="{{ code }}" href="{% translate_url request.path code %}">{% endfor %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <style>
+    :root {
+      --color-primary: {{ theme.primary_color }}; --color-accent: {{ theme.accent_color }};
+      --color-bg: {{ theme.background_color }}; --color-surface: {{ theme.surface_color }};
+      --color-text: {{ theme.text_color }}; --color-muted: {{ theme.muted_color }};
+      --font-body: {{ theme.font_family|safe }}; --font-heading: {{ theme.heading_font_family|safe }};
+    }
+    html[data-theme="dark"] {
+      --color-bg: {{ theme.dark_background_color }}; --color-surface: {{ theme.dark_surface_color }};
+      --color-text: {{ theme.dark_text_color }}; --color-muted: {{ theme.dark_muted_color }};
+    }
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="auto"] {
+        --color-bg: {{ theme.dark_background_color }}; --color-surface: {{ theme.dark_surface_color }};
+        --color-text: {{ theme.dark_text_color }}; --color-muted: {{ theme.dark_muted_color }};
+      }
+    }
+    {{ theme.custom_css|safe }}
+  </style>
+  <script>
+    (function () { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; })();
+  </script>
+  {% if site.analytics_snippet %}{{ site.analytics_snippet|safe }}{% endif %}
+  {% block head %}{% endblock %}
+</head>
+{% translate "Searching the CV…" as waiting_cv %}
+{% translate "Checking open data…" as waiting_data %}
+{% translate "Reading project docs…" as waiting_docs %}
+{% translate "Writing an answer…" as waiting_write %}
+{% translate "Chart could not be rendered." as chart_error %}
+<body class="{% block body_class %}{% endblock %}"
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+      data-chart-error="{{ chart_error }}">
+  <script type="application/json" id="agent-waiting-copy">["{{ waiting_cv|escapejs }}","{{ waiting_data|escapejs }}","{{ waiting_docs|escapejs }}","{{ waiting_write|escapejs }}"]</script>
+  <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+  {% include "partials/header.html" %}
+  <main id="main" class="container">
+    {% if messages %}
+      <div class="messages">{% for message in messages %}<p class="message message--{{ message.tags }}">{{ message }}</p>{% endfor %}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/footer.html" %}
+  {% block after_footer %}{% endblock %}
+  {% include "partials/agent_bubble.html" %}
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'vendor/chart.umd.js' %}" defer></script>
+  <script src="{% static 'js/artifacts.js' %}" defer></script>
+  <script src="{% static 'js/site.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% load i18n portfolio %}
+{% if agent_enabled %}
+<div class="agent-widget card">
+  {% if data.agent_config|tr:"welcome_message" %}<p>{{ data.agent_config|tr:"welcome_message" }}</p>{% endif %}
+  {% include "agent/_form.html" with config=data.agent_config target="#agent-widget-log" %}
+  <div id="agent-widget-log" class="agent-log" aria-live="polite"></div>
+  <p><a href="{% url 'agent' %}">{% translate "Open the full assistant" %} →</a></p>
+</div>
+{% endif %}

@@ -1,0 +1,10 @@
+{% load i18n %}
+<div class="md-widget" data-preview-url="{% url 'admin:markdown_preview' %}">
+  <div class="md-widget__bar">
+    <button type="button" class="md-widget__tab is-active" data-mode="write">{% translate "Write" %}</button>
+    <button type="button" class="md-widget__tab" data-mode="preview">{% translate "Preview" %}</button>
+    <span class="md-widget__hint">{% translate "Markdown · blocks: ```chart ```table ```resources" %}</span>
+  </div>
+  {% include "django/forms/widgets/textarea.html" %}
+  <div class="md-widget__preview prose" hidden></div>
+</div>

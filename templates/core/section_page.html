@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n portfolio %}
+
+{% block title %}{{ section.display_label }} · {{ site.owner_name }}{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>{{ section.display_label }}</h1>
+  {% if section|tr:"intro" %}<p class="section-intro">{{ section|tr:"intro" }}</p>{% endif %}
+  {% if active_tag %}<p><a class="tag tag--active" href="?">#{{ active_tag }} ✕</a></p>{% endif %}
+</header>
+{% include template with sec=section %}
+{% endblock %}

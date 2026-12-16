@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n portfolio %}
+
+{% block title %}{% translate "Search" %} · {{ site.owner_name }}{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>{% translate "Search" %}</h1>
+</header>
+{% include "partials/search_box.html" %}
+{% if kinds %}
+  <div class="search-filters" aria-label="{% translate 'Filter by type' %}">
+    <a class="chip{% if not active_kind %} is-active{% endif %}" href="?q={{ query|urlencode }}{% for t in active_tags %}&tag={{ t.slug }}{% endfor %}">{% translate "All" %}</a>
+    {% for kind in kinds %}
+      <a class="chip{% if active_kind == kind.key %} is-active{% endif %}" href="?q={{ query|urlencode }}&kind={{ kind.key }}{% for t in active_tags %}&tag={{ t.slug }}{% endfor %}">{{ kind.label }}</a>
+    {% endfor %}
+  </div>
+{% endif %}
+{% if active_tags %}
+  <p class="tags">{% for tag in active_tags %}<a class="tag tag--active" href="?q={{ query|urlencode }}{% if active_kind %}&kind={{ active_kind }}{% endif %}">#{{ tag.display_name }} ✕</a>{% endfor %}</p>
+{% endif %}
+<div id="search-results">
+  {% include "search/_results.html" %}
+</div>
+{% endblock %}

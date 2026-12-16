@@ -1,0 +1,25 @@
+{% load i18n portfolio %}
+{% if full %}
+<div class="cards cards--list">
+  {% for edu in data.education %}
+    <article class="card">
+      <h3 class="card__title"><a href="{{ edu.get_absolute_url }}">{{ edu|tr:"degree" }}</a></h3>
+      <p class="card__subtitle">{{ edu.institution }}{% if edu.period %} · {{ edu.period }}{% endif %}</p>
+      {% if edu|tr:"field" %}<p class="card__context">{{ edu|tr:"field" }}</p>{% endif %}
+    </article>
+  {% endfor %}
+</div>
+{% if data.certifications %}
+  <h2 class="subheading">{% section_label "certifications" %}</h2>
+  {% include "sections/certifications.html" %}
+{% endif %}
+{% else %}
+<ul class="plain-list plain-list--compact">
+  {% for edu in data.education %}
+    <li>
+      <a href="{{ edu.get_absolute_url }}"><strong>{{ edu|tr:"degree" }}</strong></a>
+      <span class="muted"> — {{ edu.institution }}{% if edu.period %} · {{ edu.period }}{% endif %}</span>
+    </li>
+  {% endfor %}
+</ul>
+{% endif %}

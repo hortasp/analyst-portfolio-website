@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n portfolio %}
+
+{% block title %}{% if page %}{{ page|tr:"title" }}{% else %}{% translate "Docs" %}{% endif %} · {{ site.owner_name }}{% endblock %}
+{% block description %}{% if page %}{{ page|tr:"summary" }}{% endif %}{% endblock %}
+
+{% block content %}
+<article class="detail">
+  <header class="page-header">
+    <h1>{% if page %}{{ page|tr:"title" }}{% else %}{% translate "Docs" %}{% endif %}</h1>
+    {% if page|tr:"summary" %}<p class="section-intro">{{ page|tr:"summary" }}</p>{% endif %}
+  </header>
+  {% if page %}
+    <div class="prose">{{ page|tr:"body"|artifacts }}</div>
+    {% include "partials/tags.html" with tags=page.tags.all %}
+  {% else %}
+    <div class="prose">
+      <p>{% translate "Documentation for this site has not been published yet. Create a page with the slug “docs” in the admin." %}</p>
+      <p><a href="{{ project_source_url }}" rel="noopener noreferrer" target="_blank">{% translate "View the source code on GitHub" %}</a></p>
+    </div>
+  {% endif %}
+  {% if is_docs and page %}
+    <p class="muted">
+      <a href="{{ project_source_url }}" rel="noopener noreferrer" target="_blank">{% translate "Source code" %}</a>
+      {% blocktranslate with author=project_source_author %}by {{ author }}{% endblocktranslate %}
+    </p>
+  {% endif %}
+</article>
+{% endblock %}

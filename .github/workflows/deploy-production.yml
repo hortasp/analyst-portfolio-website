@@ -1,0 +1,50 @@
+name: Deploy production
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Resolve SHA
+        id: sha
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "sha=${{ github.sha }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "sha=${{ github.event.workflow_run.head_sha }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@bdf3533405d5d43a1b23b0bf35a501e951c6b29f # v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          fingerprint: ${{ secrets.SSH_FINGERPRINT }}
+          script: |
+            set -euo pipefail
+            export APP_NAME="${{ vars.APP_NAME }}"
+            export APP_NAME="${APP_NAME:-portfolio}"
+            export ENV_NAME=production
+            export HEALTH_URL="${{ vars.PRODUCTION_HEALTH_URL }}"
+            SCRIPT="/opt/${APP_NAME}/current/deploy/deploy.sh"
+            if [ ! -x "$SCRIPT" ]; then SCRIPT="/opt/${APP_NAME}/repo/deploy/deploy.sh"; fi
+            "$SCRIPT" production "${{ steps.sha.outputs.sha }}"

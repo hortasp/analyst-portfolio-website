@@ -1,0 +1,78 @@
+# Staging variant: basic auth + noindex. Extra variables: HTPASSWD_FILE
+# Render with envsubst after generating the htpasswd file.
+
+upstream ${APP_NAME}_gunicorn {
+    server unix:/run/${APP_NAME}/gunicorn.sock fail_timeout=0;
+}
+
+limit_req_zone $binary_remote_addr zone=${APP_NAME}_agent:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=${APP_NAME}_contact:10m rate=5r/h;
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ${DOMAIN};
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name ${DOMAIN};
+
+    ssl_certificate     /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    auth_basic "Staging";
+    auth_basic_user_file ${HTPASSWD_FILE};
+
+    client_max_body_size 30m;
+
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+
+    location /static/ {
+        alias ${STATIC_ROOT}/;
+        access_log off;
+        expires 1h;
+    }
+
+    location /media/ {
+        alias ${MEDIA_ROOT}/;
+        access_log off;
+        location ~* \.(html|htm)$ {
+            alias ${MEDIA_ROOT}/;
+            default_type text/html;
+            add_header Content-Security-Policy "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https: data: blob:; style-src 'unsafe-inline' https: data:; img-src https: data: blob:; frame-ancestors 'self'" always;
+            add_header X-Content-Type-Options "nosniff" always;
+        }
+    }
+
+    location ~ ^/(en|es)/assistant/ask/?$ {
+        limit_req zone=${APP_NAME}_agent burst=5 nodelay;
+        include proxy_params;
+        proxy_pass http://${APP_NAME}_gunicorn;
+        proxy_read_timeout 120s;
+    }
+
+    location ~ ^/(en|es)/contact/?$ {
+        limit_req zone=${APP_NAME}_contact burst=2 nodelay;
+        include proxy_params;
+        proxy_pass http://${APP_NAME}_gunicorn;
+    }
+
+    location / {
+        include proxy_params;
+        proxy_pass http://${APP_NAME}_gunicorn;
+    }
+}

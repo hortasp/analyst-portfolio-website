@@ -1,0 +1,16 @@
+{% load i18n portfolio %}
+<div class="cards{% if not full %} cards--compact{% endif %}">
+  {% for story in stories %}
+    <article class="card card--story{% if not full %} card--compact{% endif %}">
+      {% if story.experience %}<p class="card__eyebrow">{{ story.experience.organization }}</p>{% endif %}
+      <h3 class="card__title"><a href="{{ story.get_absolute_url }}">{{ story|tr:"title" }}</a></h3>
+      {% if story|tr:"summary" %}
+        <p class="card__text">{% if full %}{{ story|tr:"summary"|truncatewords:40 }}{% else %}{{ story|tr:"summary"|truncatewords:18 }}{% endif %}</p>
+      {% endif %}
+      {% include "partials/tags.html" with tags=story.tags.all compact=True %}
+    </article>
+  {% empty %}
+    {% translate "Nothing here yet." as empty_label %}
+    {% include "partials/empty.html" with message=empty_label %}
+  {% endfor %}
+</div>

@@ -1,0 +1,28 @@
+{% load i18n portfolio %}
+<ol class="timeline{% if not full %} timeline--compact{% endif %}">
+  {% for exp in data.experiences %}
+    <li class="timeline__item">
+      <div class="timeline__period">{{ exp.period }}</div>
+      <div class="timeline__body{% if full %} card{% endif %}">
+        <h3 class="card__title"><a href="{{ exp.get_absolute_url }}">{{ exp|tr:"role" }}</a></h3>
+        <p class="card__subtitle">{{ exp.organization }}{% if exp|tr:"location" %} · {{ exp|tr:"location" }}{% endif %}</p>
+        {% if full and exp|tr:"context" %}<p class="card__context">{{ exp|tr:"context" }}</p>{% endif %}
+        <ul class="achievements">
+          {% for achievement in exp.achievements.all %}
+            {% if full %}
+              {% if forloop.counter <= 2 %}<li>{{ achievement|tr:"text"|markdown }}</li>{% endif %}
+            {% else %}
+              {% if forloop.counter <= 1 %}<li>{{ achievement|tr:"text"|markdown }}</li>{% endif %}
+            {% endif %}
+          {% endfor %}
+        </ul>
+        {% if not full and exp.achievements.all|length > 1 %}
+          <a class="card__more" href="{{ exp.get_absolute_url }}">{% translate "More" %} →</a>
+        {% elif full and exp.achievements.all|length > 2 %}
+          <a class="card__more" href="{{ exp.get_absolute_url }}">{% translate "More" %} →</a>
+        {% endif %}
+        {% if full %}{% include "partials/tags.html" with tags=exp.tags.all %}{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ol>

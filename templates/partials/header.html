@@ -1,0 +1,37 @@
+{% load i18n portfolio %}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="{% url 'home' %}">
+      {% if theme.logo %}<img src="{{ theme.logo.url }}" alt="" class="brand__logo">{% else %}{% icon "mark" "brand__mark" %}{% endif %}
+      <span class="brand__name">{{ site.owner_name }}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">{% translate "Menu" %}</span>{% icon "menu" %}
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="{% translate 'Main' %}">
+      {% with current=section.key %}
+      {% for nav in nav_sections %}
+        <a href="{{ nav.get_absolute_url }}" class="site-nav__link{% if nav.key == current %} is-active{% endif %}"{% if nav.key == current %} aria-current="page"{% endif %}>{{ nav.display_label }}</a>
+      {% endfor %}
+      {% endwith %}
+      {% for page in nav_pages %}
+        <a href="{{ page.get_absolute_url }}" class="site-nav__link">{{ page|tr:"title" }}</a>
+      {% endfor %}
+      <a href="{% url 'search' %}" class="site-nav__link site-nav__search" aria-label="{% translate 'Search' %}">{% icon "search" %}</a>
+      {% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}
+      {% if LANGUAGES|length > 1 %}
+        <form action="{% url 'set_language' %}" method="post" class="lang-select" aria-label="{% translate 'Language' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <label class="sr-only" for="language-select">{% translate "Language" %}</label>
+          <select id="language-select" name="language" class="lang-select__control" onchange="this.form.submit()">
+            {% for code, name in LANGUAGES %}
+              <option value="{{ code }}"{% if code == LANGUAGE_CODE %} selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      {% endif %}
+      <button type="button" class="theme-toggle" aria-label="{% translate 'Toggle dark mode' %}">{% icon "theme" %}</button>
+    </nav>
+  </div>
+</header>

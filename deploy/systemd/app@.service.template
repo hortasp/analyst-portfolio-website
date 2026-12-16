@@ -1,0 +1,40 @@
+# Install as /etc/systemd/system/${APP_NAME}@.service
+# Instances: systemctl enable --now ${APP_NAME}@production
+#            systemctl enable --now ${APP_NAME}@staging
+#
+# Each instance reads /etc/${APP_NAME}/%i.env and uses /var/lib/${APP_NAME}/%i/
+
+[Unit]
+Description=Analyst portfolio (%i)
+After=network.target
+Requires=network.target
+
+[Service]
+Type=notify
+User=deploy
+Group=deploy
+WorkingDirectory=/opt/${APP_NAME}/current
+EnvironmentFile=/etc/${APP_NAME}/%i.env
+Environment=DJANGO_SETTINGS_MODULE=config.settings.prod
+Environment=DATA_DIR=/var/lib/${APP_NAME}/%i
+RuntimeDirectory=${APP_NAME}
+RuntimeDirectoryMode=0755
+ExecStart=/opt/${APP_NAME}/current/.venv/bin/gunicorn config.wsgi:application \
+    --bind unix:/run/${APP_NAME}/gunicorn.sock \
+    --workers 3 \
+    --timeout 120 \
+    --access-logfile - \
+    --error-logfile -
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/${APP_NAME}/%i /run/${APP_NAME}
+
+[Install]
+WantedBy=multi-user.target

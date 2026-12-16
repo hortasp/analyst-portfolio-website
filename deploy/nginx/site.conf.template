@@ -1,0 +1,80 @@
+# Render with envsubst. Required variables:
+#   DOMAIN APP_NAME APP_PORT STATIC_ROOT MEDIA_ROOT
+# Optional: MEDIA_SUBDOMAIN (leave empty to serve HTML uploads from the same host)
+
+upstream ${APP_NAME}_gunicorn {
+    server unix:/run/${APP_NAME}/gunicorn.sock fail_timeout=0;
+}
+
+limit_req_zone $binary_remote_addr zone=${APP_NAME}_agent:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=${APP_NAME}_contact:10m rate=5r/h;
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ${DOMAIN};
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name ${DOMAIN};
+
+    ssl_certificate     /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    client_max_body_size 30m;
+
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+
+    location /static/ {
+        alias ${STATIC_ROOT}/;
+        access_log off;
+        expires 7d;
+        add_header Cache-Control "public";
+    }
+
+    location /media/ {
+        alias ${MEDIA_ROOT}/;
+        access_log off;
+        expires 1d;
+        add_header Cache-Control "public";
+        # HTML uploads: sandbox so scripts cannot touch the parent origin.
+        location ~* \.(html|htm)$ {
+            alias ${MEDIA_ROOT}/;
+            default_type text/html;
+            add_header Content-Security-Policy "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox; default-src 'none'; script-src 'unsafe-inline' https: data: blob:; style-src 'unsafe-inline' https: data:; img-src https: data: blob:; font-src https: data:; connect-src https:; frame-ancestors 'self'" always;
+            add_header X-Content-Type-Options "nosniff" always;
+        }
+    }
+
+    location ~ ^/(en|es)/assistant/ask/?$ {
+        limit_req zone=${APP_NAME}_agent burst=5 nodelay;
+        include proxy_params;
+        proxy_pass http://${APP_NAME}_gunicorn;
+        proxy_read_timeout 120s;
+    }
+
+    location ~ ^/(en|es)/contact/?$ {
+        limit_req zone=${APP_NAME}_contact burst=2 nodelay;
+        include proxy_params;
+        proxy_pass http://${APP_NAME}_gunicorn;
+    }
+
+    location / {
+        include proxy_params;
+        proxy_pass http://${APP_NAME}_gunicorn;
+        proxy_read_timeout 60s;
+    }
+}

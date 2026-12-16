@@ -1,0 +1,25 @@
+{% load i18n %}
+{% with limit=6 extra=block.rows|length|add:"-6" %}
+<div class="artifact artifact-table" data-collapse-list{% if extra > 0 %} data-collapsed="1"{% endif %}>
+  <div class="artifact-table__scroll">
+    <table>
+      {% if block.caption %}<caption>{{ block.caption }}</caption>{% endif %}
+      <thead><tr>{% for column in block.columns %}<th>{{ column }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in block.rows %}
+          <tr{% if forloop.counter > limit %} class="is-collapsed-extra" hidden{% endif %}>
+            {% for cell in row %}<td>{% if cell is not None %}{{ cell }}{% endif %}</td>{% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if extra > 0 %}
+    <button type="button" class="collapse-more" data-collapse-toggle
+            data-label-more="{% blocktranslate count counter=extra %}{{ counter }} more rows{% plural %}{{ counter }} more rows{% endblocktranslate %}"
+            data-label-less="{% translate 'Show less' %}">
+      {% blocktranslate count counter=extra %}{{ counter }} more rows{% plural %}{{ counter }} more rows{% endblocktranslate %}
+    </button>
+  {% endif %}
+</div>
+{% endwith %}

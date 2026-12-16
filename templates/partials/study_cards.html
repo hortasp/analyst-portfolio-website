@@ -1,0 +1,17 @@
+{% load i18n portfolio %}
+<div class="cards{% if not full %} cards--compact{% endif %}">
+  {% for study in studies %}
+    <article class="card card--study{% if not full %} card--compact{% endif %}">
+      {% if study.cover and full %}<a href="{{ study.get_absolute_url }}"><img class="card__cover" src="{{ study.cover.url }}" alt="" loading="lazy"></a>{% endif %}
+      <p class="card__eyebrow">{% if study.file_kind %}{{ study.file_kind|upper }}{% endif %}{% if study.file_kind and study.date %} · {% endif %}{% if study.date %}{{ study.date|date:"M Y" }}{% endif %}</p>
+      <h3 class="card__title"><a href="{{ study.get_absolute_url }}">{{ study|tr:"title" }}</a></h3>
+      {% if study|tr:"description" %}
+        <p class="card__text">{% if full %}{{ study|tr:"description"|truncatewords:40 }}{% else %}{{ study|tr:"description"|truncatewords:18 }}{% endif %}</p>
+      {% endif %}
+      {% include "partials/tags.html" with tags=study.tags.all compact=True %}
+    </article>
+  {% empty %}
+    {% translate "Nothing here yet." as empty_label %}
+    {% include "partials/empty.html" with message=empty_label %}
+  {% endfor %}
+</div>

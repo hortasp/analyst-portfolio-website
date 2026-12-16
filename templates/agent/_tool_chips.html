@@ -1,0 +1,11 @@
+{% load i18n agent_tags %}
+{% if tools %}
+  <ul class="agent-tools" aria-label="{% translate 'Tools used' %}">
+    {% for call in tools %}
+      <li class="agent-tools__chip{% if call.error %} agent-tools__chip--error{% endif %}" title="{{ call.tool }}{% if call.error %}: {{ call.error }}{% endif %}">
+        <span class="agent-tools__name">{{ call.tool|tool_label }}</span>
+        {% if call.duration_ms %}<span class="agent-tools__ms">{{ call.duration_ms }}ms</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

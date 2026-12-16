@@ -1,0 +1,14 @@
+{% load i18n portfolio %}
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p class="site-footer__brand">{% if not theme.logo %}{% icon "mark" "footer__mark" %}{% endif %}<span>{{ site|tr:"footer_text"|default:site.owner_name }}</span></p>
+    <p class="site-footer__links">
+      {% for link in social_links %}<a href="{{ link.url }}" rel="me noopener" target="_blank">{{ link.label }}</a>{% endfor %}
+      {% if "docs" in visible_sections %}<a href="{% url 'docs' %}">{% translate "Docs" %}</a>{% endif %}
+    </p>
+    <p class="site-footer__credit">
+      <a href="{{ project_source_url }}" rel="noopener noreferrer" target="_blank">{% translate "Open-source portfolio shell" %}</a>
+      {% blocktranslate with author=project_source_author %}by {{ author }}{% endblocktranslate %}
+    </p>
+  </div>
+</footer>

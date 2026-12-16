@@ -1,0 +1,10 @@
+{% load i18n %}
+<div class="color-picker" data-color-picker>
+  <input type="color"
+         class="color-picker__swatch"
+         value="{{ widget.value|default:'#000000' }}"
+         aria-label="{% translate 'Pick a colour' %}"
+         data-color-swatch
+         tabindex="0">
+  {% include "django/forms/widgets/input.html" %}
+</div>

@@ -1,0 +1,7 @@
+{% load i18n %}
+<form class="search-box" action="{% url 'search' %}" method="get" role="search">
+  <input type="search" name="q" value="{{ query|default:'' }}" placeholder="{% translate 'Search skills, tools, experience, stories, studies…' %}"
+         aria-label="{% translate 'Search' %}" autocomplete="off"
+         hx-get="{% url 'search' %}" hx-trigger="input changed delay:250ms, search" hx-target="#search-results" hx-push-url="false">
+  <button type="submit">{% translate "Search" %}</button>
+</form>

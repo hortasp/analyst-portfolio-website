@@ -1,0 +1,8 @@
+{% load i18n %}
+{% if error == "limited" %}
+  <p class="message message--error">{% translate "Too many questions for now. Please try again later (about 20 per hour)." %}</p>
+{% elif error == "empty" %}
+  <p class="message message--error">{% translate "Please type a question." %}</p>
+{% else %}
+  <p class="message message--error">{% translate "Something went wrong. Please try again." %}</p>
+{% endif %}

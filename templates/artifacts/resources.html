@@ -1,0 +1,24 @@
+{% load i18n %}
+{% with limit=4 extra=items|length|add:"-4" %}
+<div class="artifact artifact-resources" data-collapse-list{% if extra > 0 %} data-collapsed="1"{% endif %}>
+  {% if block.title %}<h4 class="artifact-resources__title">{{ block.title }}</h4>{% endif %}
+  <div class="resource-list">
+    {% for item in items %}
+      <a class="resource-card{% if item.external %} resource-card--external{% endif %}{% if forloop.counter > limit %} is-collapsed-extra{% endif %}"
+         href="{{ item.url }}"{% if item.external %} target="_blank" rel="noopener noreferrer nofollow"{% endif %}
+         {% if forloop.counter > limit %}hidden{% endif %}>
+        <span class="resource-card__kind">{{ item.kind_label }}</span>
+        <span class="resource-card__title">{{ item.title }}</span>
+        {% if item.summary %}<span class="resource-card__summary">{{ item.summary }}</span>{% endif %}
+      </a>
+    {% endfor %}
+  </div>
+  {% if extra > 0 %}
+    <button type="button" class="collapse-more" data-collapse-toggle
+            data-label-more="{% blocktranslate count counter=extra %}{{ counter }} more{% plural %}{{ counter }} more{% endblocktranslate %}"
+            data-label-less="{% translate 'Show less' %}">
+      {% blocktranslate count counter=extra %}{{ counter }} more{% plural %}{{ counter }} more{% endblocktranslate %}
+    </button>
+  {% endif %}
+</div>
+{% endwith %}

@@ -1,0 +1,5 @@
+<figure class="artifact artifact-chart">
+  <div class="artifact-chart__canvas"><canvas aria-label="{{ block.title|default:'chart' }}" role="img"></canvas></div>
+  {{ config|json_script:chart_id }}
+  {% if block.source %}<figcaption class="artifact-chart__source">{{ block.source }}</figcaption>{% endif %}
+</figure>

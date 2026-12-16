@@ -1,0 +1,15 @@
+{% load i18n agent_tags %}
+{% for message in chat_messages %}
+  {% if message.role == "user" %}
+    <div class="agent-bubble agent-bubble--user"><div class="agent-bubble__text">{{ message.text }}</div></div>
+  {% elif message.role == "assistant" %}
+    <div class="agent-bubble agent-bubble--assistant">
+      <div class="agent-bubble__text">{{ message|render_answer }}</div>
+      {% include "agent/_tool_chips.html" with tools=message.tool_calls.all %}
+    </div>
+  {% endif %}
+{% empty %}
+  {% if empty_status %}
+    <p class="agent-status muted">{{ empty_status }}</p>
+  {% endif %}
+{% endfor %}

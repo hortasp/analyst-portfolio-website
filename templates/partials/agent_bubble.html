@@ -1,0 +1,34 @@
+{% load i18n portfolio %}
+{% if agent_enabled %}
+<aside class="agent-fab" data-agent-fab>
+  <button type="button" class="agent-fab__toggle" data-agent-fab-toggle aria-expanded="false" aria-controls="agent-fab-panel">
+    <span class="agent-fab__icon" aria-hidden="true">✦</span>
+    <span class="agent-fab__label">{% translate "Ask the assistant" %}</span>
+  </button>
+  <div id="agent-fab-panel" class="agent-fab__panel" hidden>
+    <header class="agent-fab__header">
+      <div>
+        <p class="agent-fab__title">{% translate "Assistant" %}</p>
+        {% if agent_config|tr:"welcome_message" %}
+          <p class="agent-fab__welcome">{{ agent_config|tr:"welcome_message"|truncatewords:28 }}</p>
+        {% endif %}
+      </div>
+      <div class="agent-fab__header-actions">
+        <a class="agent-fab__full" href="{% url 'agent' %}">{% translate "Open full chat" %}</a>
+        <button type="button" class="agent-fab__close" data-agent-fab-close aria-label="{% translate 'Close' %}">×</button>
+      </div>
+    </header>
+    <div id="agent-fab-chat" class="agent-fab__chat agent-chat" aria-live="polite"
+         hx-get="{% url 'agent_history' %}"
+         hx-trigger="load once"
+         hx-swap="innerHTML">
+      {% include "agent/_messages.html" with chat_messages=agent_fab_messages %}
+    </div>
+    <div class="agent-fab__waiting htmx-indicator" id="agent-fab-waiting" data-agent-waiting>
+      <span class="agent-loader" aria-hidden="true"></span>
+      <span class="agent-waiting__text" data-agent-waiting-text>{% translate "Thinking…" %}</span>
+    </div>
+    {% include "agent/_form.html" with config=agent_config target="#agent-fab-chat" swap="beforeend" indicator="#agent-fab-waiting" show_examples=True %}
+  </div>
+</aside>
+{% endif %}

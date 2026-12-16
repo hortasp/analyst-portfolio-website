@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n portfolio agent_tags %}
+
+{% block title %}{{ section.display_label }} · {{ site.owner_name }}{% endblock %}
+
+{% block content %}
+<div class="agent-page">
+  <header class="page-header">
+    <h1>{{ section.display_label }}</h1>
+    {% if agent_config|tr:"welcome_message" %}<p class="section-intro">{{ agent_config|tr:"welcome_message" }}</p>{% endif %}
+  </header>
+
+  {% if not agent_config.enabled %}
+    <p class="muted">{% translate "The assistant is currently disabled." %}</p>
+  {% else %}
+    {% if agent_config.examples %}
+      <div class="agent-examples" aria-label="{% translate 'Example questions' %}">
+        {% for line in agent_config.examples %}
+          <button type="button" data-agent-example="{{ line }}">{{ line }}</button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div id="agent-chat" class="agent-chat" aria-live="polite">
+      {% translate "Ask a question about the CV, stories, studies, open data, or how this site works." as agent_empty %}
+      {% include "agent/_messages.html" with chat_messages=chat_messages empty_status=agent_empty %}
+    </div>
+
+    {% include "agent/_form.html" with config=agent_config target="#agent-chat" swap="beforeend" show_examples=False %}
+    <form method="post" action="{% url 'agent_reset' %}">{% csrf_token %}<button type="submit" class="button button--ghost">{% translate "Start a new conversation" %}</button></form>
+  {% endif %}
+</div>
+{% endblock %}

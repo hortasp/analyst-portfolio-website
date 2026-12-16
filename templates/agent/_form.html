@@ -1,0 +1,28 @@
+{% load i18n %}
+{% with wait_id=indicator|default:"" %}
+<form class="agent-form" method="post" action="{% url 'agent_ask' %}"
+      hx-post="{% url 'agent_ask' %}"
+      hx-target="{{ target }}"
+      hx-swap="{{ swap|default:'innerHTML' }}"
+      hx-indicator="{% if wait_id %}{{ wait_id }}{% else %}#agent-waiting-{{ target|slugify }}{% endif %}"
+      data-agent-form>
+  {% csrf_token %}
+  <label class="sr-only" for="agent-question-{{ target|slugify }}">{% translate "Your question" %}</label>
+  <textarea id="agent-question-{{ target|slugify }}" name="question" rows="2" required maxlength="1000"
+            placeholder="{% translate 'Ask a question…' %}"></textarea>
+  <button type="submit" class="button button--primary">{% translate "Ask" %}</button>
+</form>
+{% if not wait_id %}
+<div class="agent-waiting htmx-indicator" id="agent-waiting-{{ target|slugify }}" data-agent-waiting>
+  <span class="agent-loader" aria-hidden="true"></span>
+  <span class="agent-waiting__text" data-agent-waiting-text>{% translate "Thinking…" %}</span>
+</div>
+{% endif %}
+{% endwith %}
+{% if config.examples and show_examples != False %}
+  <div class="agent-examples">
+    {% for line in config.examples|slice:":4" %}
+      <button type="button" data-agent-example="{{ line }}">{{ line }}</button>
+    {% endfor %}
+  </div>
+{% endif %}

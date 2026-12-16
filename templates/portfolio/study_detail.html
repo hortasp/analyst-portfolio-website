@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n portfolio %}
+
+{% block title %}{{ obj|tr:"title" }} · {{ site.owner_name }}{% endblock %}
+{% block description %}{{ obj|tr:"description" }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs"><a href="{{ section.get_absolute_url }}">{{ section.display_label }}</a></nav>
+<article class="detail">
+  <header class="page-header">
+    <p class="card__eyebrow">
+      {% if obj.file_kind %}{{ obj.file_kind|upper }}{% endif %}
+      {% if obj.file_kind and obj.date %} · {% endif %}
+      {% if obj.date %}{{ obj.date|date:"M Y" }}{% endif %}
+      {% if obj.experience %} · <a href="{{ obj.experience.get_absolute_url }}">{{ obj.experience.organization }}</a>{% endif %}
+    </p>
+    <h1>{{ obj|tr:"title" }}</h1>
+    {% if obj|tr:"description" %}<p class="section-intro">{{ obj|tr:"description" }}</p>{% endif %}
+    <div class="hero__actions">
+      {% if obj.file %}<a class="button button--primary" href="{{ obj.get_file_url }}" target="_blank" rel="noopener">{% translate "Open file" %}</a>{% endif %}
+      {% if obj.external_url %}<a class="button" href="{{ obj.external_url }}" target="_blank" rel="noopener">{% translate "External link" %}</a>{% endif %}
+    </div>
+  </header>
+  {% if obj|tr:"body" %}<div class="prose">{{ obj|tr:"body"|artifacts }}</div>{% endif %}
+  {% if obj.file_kind == "pdf" %}
+    <div class="embed"><iframe title="{{ obj|tr:'title' }}" src="{{ obj.get_file_url }}"></iframe></div>
+  {% elif obj.file_kind == "html" %}
+    <div class="embed"><iframe title="{{ obj|tr:'title' }}" src="{{ obj.get_file_url }}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
+  {% endif %}
+  {% include "partials/tags.html" with tags=obj.tags.all %}
+</article>
+{% endblock %}

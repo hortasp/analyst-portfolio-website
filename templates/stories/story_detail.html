@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n portfolio %}
+
+{% block title %}{{ obj|tr:"title" }} · {{ site.owner_name }}{% endblock %}
+{% block description %}{{ obj|tr:"summary" }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs"><a href="{{ section.get_absolute_url }}">{{ section.display_label }}</a></nav>
+<article class="detail">
+  <header class="page-header">
+    {% if obj.experience %}<p class="card__eyebrow"><a href="{{ obj.experience.get_absolute_url }}">{{ obj.experience.organization }}</a>{% if obj.date %} · {{ obj.date|date:"Y" }}{% endif %}</p>
+    {% elif obj.date %}<p class="card__eyebrow">{{ obj.date|date:"M Y" }}</p>{% endif %}
+    <h1>{{ obj|tr:"title" }}</h1>
+    {% if obj|tr:"summary" %}<p class="section-intro">{{ obj|tr:"summary" }}</p>{% endif %}
+  </header>
+  {% if obj|tr:"body" %}<div class="prose">{{ obj|tr:"body"|artifacts }}</div>{% endif %}
+  {% if obj|tr:"deep_dive" %}
+    <details class="deep-dive">
+      <summary>{% translate "Deep dive" %}</summary>
+      <div class="prose">{{ obj|tr:"deep_dive"|artifacts }}</div>
+    </details>
+  {% endif %}
+  {% include "partials/tags.html" with tags=obj.tags.all %}
+  {% if related %}
+    <h2 class="subheading">{% translate "Related stories" %}</h2>
+    {% include "partials/story_cards.html" with stories=related %}
+  {% endif %}
+</article>
+{% endblock %}

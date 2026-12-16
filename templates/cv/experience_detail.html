@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n portfolio %}
+
+{% block title %}{{ obj|tr:"role" }} · {{ obj.organization }} · {{ site.owner_name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs"><a href="{{ section.get_absolute_url }}">{{ section.display_label }}</a></nav>
+<article class="detail">
+  <header class="page-header">
+    <p class="card__eyebrow">{{ obj.period }}</p>
+    <h1>{{ obj|tr:"role" }}</h1>
+    <p class="card__subtitle">
+      {% if obj.organization_url %}<a href="{{ obj.organization_url }}" rel="noopener" target="_blank">{{ obj.organization }}</a>{% else %}{{ obj.organization }}{% endif %}
+      {% if obj|tr:"location" %} · {{ obj|tr:"location" }}{% endif %}
+    </p>
+    {% if obj|tr:"context" %}<p class="card__context">{{ obj|tr:"context" }}</p>{% endif %}
+  </header>
+  {% if obj|tr:"description" %}<div class="prose">{{ obj|tr:"description"|artifacts }}</div>{% endif %}
+  {% if achievements %}
+    <h2 class="subheading">{% translate "Highlights" %}</h2>
+    <ul class="achievements">
+      {% for achievement in achievements %}<li>{{ achievement|tr:"text"|markdown }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  {% include "partials/tags.html" with tags=obj.tags.all %}
+  {% if skills %}
+    <h2 class="subheading">{% section_label "skills" %}</h2>
+    <ul class="chip-list">{% for skill in skills %}<li><a class="chip" href="{{ skill.get_absolute_url }}">{{ skill|tr:"name" }}</a></li>{% endfor %}</ul>
+  {% endif %}
+  {% if tools %}
+    <h2 class="subheading">{% section_label "tools" %}</h2>
+    <ul class="chip-list">{% for tool in tools %}<li><a class="chip" href="{{ tool.get_absolute_url }}">{{ tool|tr:"name" }}</a></li>{% endfor %}</ul>
+  {% endif %}
+  {% if stories %}
+    <h2 class="subheading">{% section_label "stories" %}</h2>
+    {% include "partials/story_cards.html" with stories=stories %}
+  {% endif %}
+  {% if studies %}
+    <h2 class="subheading">{% section_label "portfolio" %}</h2>
+    {% include "partials/study_cards.html" with studies=studies %}
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,43 @@
+{
+  "basics": {
+    "name": "Alex Analyst",
+    "label": "Analytics engineering · Product analytics",
+    "email": "hello@example.com",
+    "summary": "I help product teams turn messy data into trustworthy metrics, experiments and decisions.",
+    "location": {"city": "Remote", "region": "Europe", "countryCode": "EU"},
+    "profiles": [
+      {"network": "GitHub", "url": "https://github.com/example"},
+      {"network": "LinkedIn", "url": "https://www.linkedin.com/in/example"}
+    ]
+  },
+  "work": [
+    {
+      "name": "Northwind Marketplace",
+      "position": "Product Analyst",
+      "url": "https://example.com",
+      "startDate": "2022-03",
+      "summary": "Owned marketplace metrics and experimentation.",
+      "highlights": [
+        "Built a dbt metrics framework with a country × date contract.",
+        "Redefined retention so bridge sessions stopped inflating MAU."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Example University",
+      "area": "Data science",
+      "studyType": "MSc Analytics",
+      "startDate": "2020-09",
+      "endDate": "2022-06"
+    }
+  ],
+  "skills": [
+    {"name": "SQL", "level": "Data", "keywords": ["dbt", "Python", "Tableau"]},
+    {"name": "Experimentation", "level": "Product", "keywords": ["A/B testing"]}
+  ],
+  "languages": [
+    {"language": "English", "fluency": "Fluent"},
+    {"language": "Spanish", "fluency": "Native"}
+  ]
+}

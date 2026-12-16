@@ -1,0 +1,1424 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 13:50+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/agent/admin.py:17
+msgid "Status"
+msgstr ""
+
+#: apps/agent/admin.py:19
+msgid "Provider"
+msgstr ""
+
+#: apps/agent/admin.py:31
+msgid ""
+"Pick DeepSeek or OpenAI to fill URL, model, and env var name. Custom leaves "
+"those fields editable for any OpenAI-compatible API."
+msgstr ""
+
+#: apps/agent/admin.py:37
+msgid "Behaviour"
+msgstr ""
+
+#: apps/agent/admin.py:49
+msgid "Limits"
+msgstr ""
+
+#: apps/agent/admin.py:62
+msgid "API key"
+msgstr ""
+
+#: apps/agent/admin.py:65
+#, python-format
+msgid "Found in environment variable %(name)s"
+msgstr ""
+
+#: apps/agent/admin.py:66
+#, python-format
+msgid "Missing: set %(name)s in the server environment"
+msgstr ""
+
+#: apps/agent/admin.py:75 apps/agent/models.py:152
+msgid "Built-in connector"
+msgstr ""
+
+#: apps/agent/admin.py:76 apps/agent/models.py:152
+msgid "Remote MCP server"
+msgstr ""
+
+#: apps/agent/admin.py:77
+msgid "Model hints and caching"
+msgstr ""
+
+#: apps/agent/admin.py:115 apps/core/models.py:105 apps/cv/models.py:160
+msgid "text"
+msgstr ""
+
+#: apps/agent/admin.py:119
+msgid "error"
+msgstr ""
+
+#: apps/agent/apps.py:8 apps/core/models.py:209
+#: templates/partials/agent_bubble.html:11
+msgid "Assistant"
+msgstr ""
+
+#: apps/agent/models.py:56
+msgid "Custom (OpenAI-compatible)"
+msgstr ""
+
+#: apps/agent/models.py:58 apps/agent/models.py:180
+msgid "enabled"
+msgstr ""
+
+#: apps/agent/models.py:60
+msgid "provider preset"
+msgstr ""
+
+#: apps/agent/models.py:64
+msgid ""
+"Choosing DeepSeek or OpenAI fills base URL, model, and API key env name."
+msgstr ""
+
+#: apps/agent/models.py:67
+msgid "provider base URL"
+msgstr ""
+
+#: apps/agent/models.py:69
+msgid "Any OpenAI-compatible chat completions API."
+msgstr ""
+
+#: apps/agent/models.py:71
+msgid "model"
+msgstr ""
+
+#: apps/agent/models.py:73
+msgid "API key environment variable"
+msgstr ""
+
+#: apps/agent/models.py:77
+msgid ""
+"Name of the environment variable that holds the key. The key itself is never "
+"stored in the database."
+msgstr ""
+
+#: apps/agent/models.py:81
+msgid "system prompt template"
+msgstr ""
+
+#: apps/agent/models.py:84
+#, python-brace-format
+msgid ""
+"Placeholders: {owner_name} {persona} {sections} {language} {data_sources} "
+"{routing_instructions} {kinds}"
+msgstr ""
+
+#: apps/agent/models.py:87
+msgid "routing instructions"
+msgstr ""
+
+#: apps/agent/models.py:88
+msgid "temperature"
+msgstr ""
+
+#: apps/agent/models.py:89
+msgid "max tool iterations"
+msgstr ""
+
+#: apps/agent/models.py:90
+msgid "max output tokens"
+msgstr ""
+
+#: apps/agent/models.py:91
+msgid "request timeout (s)"
+msgstr ""
+
+#: apps/agent/models.py:93
+msgid "conversation turns kept"
+msgstr ""
+
+#: apps/agent/models.py:95
+msgid "Previous messages sent with each question (~6 Q&A pairs)."
+msgstr ""
+
+#: apps/agent/models.py:98
+msgid "daily token budget"
+msgstr ""
+
+#: apps/agent/models.py:101
+msgid ""
+"The assistant pauses for the day once this many tokens are used. 0 = "
+"unlimited."
+msgstr ""
+
+#: apps/agent/models.py:105
+msgid "rate limit per IP"
+msgstr ""
+
+#: apps/agent/models.py:108
+msgid "Format: number/period, e.g. 20/h, 10/m."
+msgstr ""
+
+#: apps/agent/models.py:124
+msgid "log retention (days)"
+msgstr ""
+
+#: apps/agent/models.py:127
+msgid ""
+"Conversations older than this are deleted by `manage.py purge_conversations`."
+msgstr ""
+
+#: apps/agent/models.py:132
+msgid "persona"
+msgstr ""
+
+#: apps/agent/models.py:132
+msgid "Tone and focus, e.g. “Be concise and factual.”"
+msgstr ""
+
+#: apps/agent/models.py:134
+msgid "welcome message"
+msgstr ""
+
+#: apps/agent/models.py:136
+msgid "example questions"
+msgstr ""
+
+#: apps/agent/models.py:136
+msgid "One per line."
+msgstr ""
+
+#: apps/agent/models.py:141 apps/agent/models.py:142
+msgid "agent configuration"
+msgstr ""
+
+#: apps/agent/models.py:145
+msgid "Agent configuration"
+msgstr ""
+
+#: apps/agent/models.py:158 apps/core/models.py:178 apps/core/models.py:304
+#: apps/cv/models.py:47 apps/cv/models.py:74 apps/cv/models.py:216
+#: apps/importer/models.py:14
+msgid "name"
+msgstr ""
+
+#: apps/agent/models.py:160 apps/core/models.py:176 apps/core/models.py:265
+#: apps/cv/models.py:14 apps/importer/models.py:15
+msgid "slug"
+msgstr ""
+
+#: apps/agent/models.py:163
+msgid "Prefix for the tool names given to the model."
+msgstr ""
+
+#: apps/agent/models.py:165
+msgid "type"
+msgstr ""
+
+#: apps/agent/models.py:167
+msgid "built-in connector"
+msgstr ""
+
+#: apps/agent/models.py:170
+msgid "MCP server URL"
+msgstr ""
+
+#: apps/agent/models.py:172
+msgid "Streamable HTTP endpoint of a remote MCP server."
+msgstr ""
+
+#: apps/agent/models.py:175
+msgid "auth header environment variable"
+msgstr ""
+
+#: apps/agent/models.py:178
+msgid ""
+"Optional env var holding an Authorization header value for the MCP server."
+msgstr ""
+
+#: apps/agent/models.py:181
+msgid "description for the model"
+msgstr ""
+
+#: apps/agent/models.py:182
+msgid "cache time (s)"
+msgstr ""
+
+#: apps/agent/models.py:183 apps/core/models.py:164 apps/core/models.py:221
+#: apps/core/models.py:271 apps/cv/models.py:15 apps/cv/models.py:155
+#: apps/cv/models.py:235 apps/importer/models.py:83
+msgid "order"
+msgstr ""
+
+#: apps/agent/models.py:187
+msgid "data source"
+msgstr ""
+
+#: apps/agent/models.py:188
+msgid "data sources"
+msgstr ""
+
+#: apps/agent/models.py:208 apps/agent/models.py:209
+msgid "daily usage"
+msgstr ""
+
+#: apps/agent/models.py:227
+msgid "conversation"
+msgstr ""
+
+#: apps/agent/models.py:228
+msgid "conversations"
+msgstr ""
+
+#: apps/agent/service.py:124
+msgid "The assistant is not available right now. Please try again later."
+msgstr ""
+
+#: apps/agent/service.py:134
+msgid "Something went wrong while preparing the answer. Please try again."
+msgstr ""
+
+#: apps/agent/service.py:153
+msgid "Chart"
+msgstr ""
+
+#: apps/agent/service.py:161
+msgid "Resources"
+msgstr ""
+
+#: apps/agent/service.py:166
+msgid "(assistant reply)"
+msgstr ""
+
+#: apps/agent/service.py:176
+msgid "The assistant has reached its daily limit. Please come back tomorrow."
+msgstr ""
+
+#: apps/agent/service.py:251
+msgid "I could not find an answer."
+msgstr ""
+
+#: apps/agent/templatetags/agent_tags.py:9
+msgid "Search portfolio"
+msgstr ""
+
+#: apps/agent/templatetags/agent_tags.py:10
+msgid "List tags"
+msgstr ""
+
+#: apps/agent/templatetags/agent_tags.py:11
+msgid "Read item"
+msgstr ""
+
+#: apps/agent/templatetags/agent_tags.py:12
+msgid "Read section"
+msgstr ""
+
+#: apps/agent/templatetags/agent_tags.py:13
+msgid "List capabilities"
+msgstr ""
+
+#: apps/agent/templatetags/agent_tags.py:14
+msgid "List data sources"
+msgstr ""
+
+#: apps/agent/templatetags/agent_tags.py:15
+msgid "List tools"
+msgstr ""
+
+#: apps/agent/templatetags/agent_tags.py:16
+msgid "Project docs"
+msgstr ""
+
+#: apps/agent/templatetags/agent_tags.py:17
+msgid "Read project file"
+msgstr ""
+
+#: apps/agent/templatetags/agent_tags.py:18
+msgid "Search project docs"
+msgstr ""
+
+#: apps/agent/templatetags/agent_tags.py:39
+msgid "MCP tool"
+msgstr ""
+
+#: apps/agent/views.py:65 templates/agent/agent.html:25
+msgid ""
+"Ask a question about the CV, stories, studies, open data, or how this site "
+"works."
+msgstr ""
+
+#: apps/core/admin.py:43
+msgid "Identity"
+msgstr ""
+
+#: apps/core/admin.py:56
+msgid "Contact and links"
+msgstr ""
+
+#: apps/core/admin.py:58
+msgid "Footer and SEO"
+msgstr ""
+
+#: apps/core/admin.py:67
+msgid "Mode"
+msgstr ""
+
+#: apps/core/admin.py:69
+msgid "Light palette"
+msgstr ""
+
+#: apps/core/admin.py:82
+msgid "Dark palette"
+msgstr ""
+
+#: apps/core/admin.py:93
+msgid "Typography and assets"
+msgstr ""
+
+#: apps/core/admin_base.py:20
+msgid "Draft missing translations with the AI model"
+msgstr ""
+
+#: apps/core/admin_base.py:35
+#, python-format
+msgid "Translation failed: %(error)s"
+msgstr ""
+
+#: apps/core/admin_base.py:40
+#, python-format
+msgid "Drafted translations for %(n)d item(s). Review them before publishing."
+msgstr ""
+
+#: apps/core/admin_site.py:63
+#, python-format
+msgid "Search index rebuilt: %(count)d documents."
+msgstr ""
+
+#: apps/core/apps.py:8
+msgid "Site"
+msgstr ""
+
+#: apps/core/artifacts.py:251
+msgid "Source"
+msgstr ""
+
+#: apps/core/forms.py:14
+msgid "Name"
+msgstr ""
+
+#: apps/core/forms.py:15 apps/core/models.py:152
+msgid "Email"
+msgstr ""
+
+#: apps/core/forms.py:16
+msgid "Subject"
+msgstr ""
+
+#: apps/core/forms.py:18
+msgid "Message"
+msgstr ""
+
+#: apps/core/forms.py:41
+msgid "Please enter a name without links."
+msgstr ""
+
+#: apps/core/forms.py:48
+msgid "Please reduce the number of links in your message."
+msgstr ""
+
+#: apps/core/forms.py:72
+msgid "Please complete the captcha and try again."
+msgstr ""
+
+#: apps/core/forms.py:85
+msgid "Authentication code"
+msgstr ""
+
+#: apps/core/models.py:10
+msgid "Use a hex colour like #1a2b3c."
+msgstr ""
+
+#: apps/core/models.py:46
+msgid "owner name"
+msgstr ""
+
+#: apps/core/models.py:47
+msgid "avatar"
+msgstr ""
+
+#: apps/core/models.py:49
+msgid "contact email"
+msgstr ""
+
+#: apps/core/models.py:51
+msgid "Receives contact-form messages. Never shown on the site."
+msgstr ""
+
+#: apps/core/models.py:54
+msgid "source code URL"
+msgstr ""
+
+#: apps/core/models.py:56
+msgid "Public repository of this site, linked from the footer and docs."
+msgstr ""
+
+#: apps/core/models.py:58
+msgid "show source code link"
+msgstr ""
+
+#: apps/core/models.py:59
+msgid "social preview image"
+msgstr ""
+
+#: apps/core/models.py:61
+msgid "analytics snippet"
+msgstr ""
+
+#: apps/core/models.py:63
+msgid "Raw HTML inserted in <head> (e.g. a privacy-friendly analytics script)."
+msgstr ""
+
+#: apps/core/models.py:66
+msgid "headline"
+msgstr ""
+
+#: apps/core/models.py:67
+msgid "bio"
+msgstr ""
+
+#: apps/core/models.py:68 apps/cv/models.py:115
+msgid "location"
+msgstr ""
+
+#: apps/core/models.py:69
+msgid "availability"
+msgstr ""
+
+#: apps/core/models.py:70
+msgid "footer text"
+msgstr ""
+
+#: apps/core/models.py:71
+msgid "SEO description"
+msgstr ""
+
+#: apps/core/models.py:72
+msgid "CV (PDF)"
+msgstr ""
+
+#: apps/core/models.py:76 apps/core/models.py:77
+msgid "site settings"
+msgstr ""
+
+#: apps/core/models.py:80
+msgid "Site settings"
+msgstr ""
+
+#: apps/core/models.py:85
+msgid "Follow the visitor's system"
+msgstr ""
+
+#: apps/core/models.py:86
+msgid "Light"
+msgstr ""
+
+#: apps/core/models.py:87
+msgid "Dark"
+msgstr ""
+
+#: apps/core/models.py:90
+msgid "default mode"
+msgstr ""
+
+#: apps/core/models.py:93
+msgid "primary"
+msgstr ""
+
+#: apps/core/models.py:96
+msgid "accent"
+msgstr ""
+
+#: apps/core/models.py:99
+msgid "background"
+msgstr ""
+
+#: apps/core/models.py:102
+msgid "surface"
+msgstr ""
+
+#: apps/core/models.py:108
+msgid "muted text"
+msgstr ""
+
+#: apps/core/models.py:111
+msgid "dark background"
+msgstr ""
+
+#: apps/core/models.py:114
+msgid "dark surface"
+msgstr ""
+
+#: apps/core/models.py:117
+msgid "dark text"
+msgstr ""
+
+#: apps/core/models.py:120
+msgid "dark muted text"
+msgstr ""
+
+#: apps/core/models.py:123
+msgid "body font stack"
+msgstr ""
+
+#: apps/core/models.py:128
+msgid "heading font stack"
+msgstr ""
+
+#: apps/core/models.py:132
+msgid "logo"
+msgstr ""
+
+#: apps/core/models.py:133
+msgid "favicon"
+msgstr ""
+
+#: apps/core/models.py:134
+msgid "custom CSS"
+msgstr ""
+
+#: apps/core/models.py:137 apps/core/models.py:138
+msgid "theme"
+msgstr ""
+
+#: apps/core/models.py:141
+msgid "Theme"
+msgstr ""
+
+#: apps/core/models.py:153
+msgid "Website"
+msgstr ""
+
+#: apps/core/models.py:161 apps/core/models.py:223
+msgid "label"
+msgstr ""
+
+#: apps/core/models.py:162
+msgid "URL"
+msgstr ""
+
+#: apps/core/models.py:162
+msgid "https://… or mailto:…"
+msgstr ""
+
+#: apps/core/models.py:163
+msgid "icon"
+msgstr ""
+
+#: apps/core/models.py:168
+msgid "social link"
+msgstr ""
+
+#: apps/core/models.py:169
+msgid "social links"
+msgstr ""
+
+#: apps/core/models.py:185
+msgid "tag"
+msgstr ""
+
+#: apps/core/models.py:186 apps/core/models.py:273 apps/cv/models.py:18
+#: apps/cv/models.py:157
+msgid "tags"
+msgstr ""
+
+#: apps/core/models.py:201
+msgid "Skills"
+msgstr ""
+
+#: apps/core/models.py:202
+msgid "Tools"
+msgstr ""
+
+#: apps/core/models.py:203 apps/search/registry.py:24
+msgid "Experience"
+msgstr ""
+
+#: apps/core/models.py:204 apps/search/registry.py:27
+msgid "Education"
+msgstr ""
+
+#: apps/core/models.py:205
+msgid "Certifications"
+msgstr ""
+
+#: apps/core/models.py:206
+msgid "Languages"
+msgstr ""
+
+#: apps/core/models.py:207 apps/stories/apps.py:7
+msgid "Stories"
+msgstr ""
+
+#: apps/core/models.py:208 apps/portfolio/apps.py:7 config/settings/base.py:195
+msgid "Portfolio"
+msgstr ""
+
+#: apps/core/models.py:210
+msgid "Contact"
+msgstr ""
+
+#: apps/core/models.py:211 templates/core/page.html:4
+#: templates/core/page.html:10 templates/partials/footer.html:7
+msgid "Docs"
+msgstr ""
+
+#: apps/core/models.py:213
+msgid "key"
+msgstr ""
+
+#: apps/core/models.py:215
+msgid "visible"
+msgstr ""
+
+#: apps/core/models.py:217
+msgid "Hidden sections disappear from the site, search and agent."
+msgstr ""
+
+#: apps/core/models.py:219 apps/core/models.py:270
+msgid "show in menu"
+msgstr ""
+
+#: apps/core/models.py:220
+msgid "show on home"
+msgstr ""
+
+#: apps/core/models.py:225
+msgid "intro"
+msgstr ""
+
+#: apps/core/models.py:225
+msgid "Optional text shown at the top of the section."
+msgstr ""
+
+#: apps/core/models.py:233
+msgid "section"
+msgstr ""
+
+#: apps/core/models.py:234
+msgid "sections"
+msgstr ""
+
+#: apps/core/models.py:268
+msgid "The page with slug “docs” is shown at /docs/."
+msgstr ""
+
+#: apps/core/models.py:272 apps/cv/models.py:16 apps/cv/models.py:236
+msgid "published"
+msgstr ""
+
+#: apps/core/models.py:276 apps/portfolio/models.py:48
+#: apps/stories/models.py:28
+msgid "title"
+msgstr ""
+
+#: apps/core/models.py:277 apps/stories/models.py:29
+msgid "summary"
+msgstr ""
+
+#: apps/core/models.py:278 apps/portfolio/models.py:51
+msgid "body"
+msgstr ""
+
+#: apps/core/models.py:285
+msgid "page"
+msgstr ""
+
+#: apps/core/models.py:286
+msgid "pages"
+msgstr ""
+
+#: apps/core/models.py:305
+msgid "email"
+msgstr ""
+
+#: apps/core/models.py:306
+msgid "subject"
+msgstr ""
+
+#: apps/core/models.py:307
+msgid "message"
+msgstr ""
+
+#: apps/core/models.py:310
+msgid "email delivered"
+msgstr ""
+
+#: apps/core/models.py:311
+msgid "handled"
+msgstr ""
+
+#: apps/core/models.py:316
+msgid "contact message"
+msgstr ""
+
+#: apps/core/models.py:317
+msgid "contact messages"
+msgstr ""
+
+#: apps/core/templates/admin/otp_login.html:5
+msgid "Django site admin"
+msgstr ""
+
+#: apps/core/templates/admin/otp_login.html:5
+msgid "Welcome back to"
+msgstr ""
+
+#: apps/core/templates/admin/otp_login.html:14
+#, python-format
+msgid ""
+"You are authenticated as %(username)s, but are not authorized to access this "
+"page. Would you like to login to a different account?"
+msgstr ""
+
+#: apps/core/templates/admin/otp_login.html:38
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr ""
+
+#: apps/core/templates/admin/otp_login.html:44
+msgid "Log in"
+msgstr ""
+
+#: apps/core/templates/admin/widgets/color_picker.html:6
+msgid "Pick a colour"
+msgstr ""
+
+#: apps/core/templates/admin/widgets/markdown.html:4
+msgid "Write"
+msgstr ""
+
+#: apps/core/templates/admin/widgets/markdown.html:5
+msgid "Preview"
+msgstr ""
+
+#: apps/core/templates/admin/widgets/markdown.html:6
+msgid "Markdown · blocks: ```chart ```table ```resources"
+msgstr ""
+
+#: apps/core/views.py:114
+msgid "Too many messages. Please try again later."
+msgstr ""
+
+#: apps/core/views.py:126
+msgid "Thanks! Your message has been sent."
+msgstr ""
+
+#: apps/cv/apps.py:7
+msgid "CV"
+msgstr ""
+
+#: apps/cv/models.py:10
+msgid "Year"
+msgstr ""
+
+#: apps/cv/models.py:10
+msgid "Month and year"
+msgstr ""
+
+#: apps/cv/models.py:40
+msgid "Present"
+msgstr ""
+
+#: apps/cv/models.py:45 apps/cv/models.py:72
+msgid "level (1–5)"
+msgstr ""
+
+#: apps/cv/models.py:48 apps/cv/models.py:75
+msgid "category"
+msgstr ""
+
+#: apps/cv/models.py:49 apps/cv/models.py:76 apps/cv/models.py:122
+#: apps/cv/models.py:183 apps/portfolio/models.py:49
+msgid "description"
+msgstr ""
+
+#: apps/cv/models.py:53
+msgid "skill"
+msgstr ""
+
+#: apps/cv/models.py:54 apps/cv/models.py:108 apps/stories/models.py:22
+msgid "skills"
+msgstr ""
+
+#: apps/cv/models.py:71
+msgid "website"
+msgstr ""
+
+#: apps/cv/models.py:80
+msgid "tool"
+msgstr ""
+
+#: apps/cv/models.py:81 apps/cv/models.py:111 apps/stories/models.py:25
+msgid "tools"
+msgstr ""
+
+#: apps/cv/models.py:98
+msgid "organization"
+msgstr ""
+
+#: apps/cv/models.py:99
+msgid "organization website"
+msgstr ""
+
+#: apps/cv/models.py:100 apps/cv/models.py:175
+msgid "start date"
+msgstr ""
+
+#: apps/cv/models.py:102 apps/cv/models.py:176
+msgid "end date"
+msgstr ""
+
+#: apps/cv/models.py:102
+msgid "Leave empty for a current position."
+msgstr ""
+
+#: apps/cv/models.py:105 apps/cv/models.py:178
+msgid "date display"
+msgstr ""
+
+#: apps/cv/models.py:114
+msgid "role"
+msgstr ""
+
+#: apps/cv/models.py:117
+msgid "context"
+msgstr ""
+
+#: apps/cv/models.py:120
+msgid "One line about the organization or team."
+msgstr ""
+
+#: apps/cv/models.py:127 apps/cv/models.py:128 apps/portfolio/models.py:35
+#: apps/stories/models.py:17
+msgid "experience"
+msgstr ""
+
+#: apps/cv/models.py:165
+msgid "achievement"
+msgstr ""
+
+#: apps/cv/models.py:166
+msgid "achievements"
+msgstr ""
+
+#: apps/cv/models.py:173
+msgid "institution"
+msgstr ""
+
+#: apps/cv/models.py:174
+msgid "institution website"
+msgstr ""
+
+#: apps/cv/models.py:181
+msgid "degree"
+msgstr ""
+
+#: apps/cv/models.py:182
+msgid "field of study"
+msgstr ""
+
+#: apps/cv/models.py:188 apps/cv/models.py:189
+msgid "education"
+msgstr ""
+
+#: apps/cv/models.py:212
+msgid "issuer"
+msgstr ""
+
+#: apps/cv/models.py:213 apps/portfolio/models.py:27 apps/stories/models.py:19
+msgid "date"
+msgstr ""
+
+#: apps/cv/models.py:214
+msgid "credential URL"
+msgstr ""
+
+#: apps/cv/models.py:221
+msgid "certification"
+msgstr ""
+
+#: apps/cv/models.py:222
+msgid "certifications"
+msgstr ""
+
+#: apps/cv/models.py:238
+msgid "language"
+msgstr ""
+
+#: apps/cv/models.py:239
+msgid "level"
+msgstr ""
+
+#: apps/cv/models.py:246
+msgid "spoken language"
+msgstr ""
+
+#: apps/cv/models.py:247
+msgid "spoken languages"
+msgstr ""
+
+#: apps/importer/apps.py:7
+msgid "Importer"
+msgstr ""
+
+#: apps/importer/models.py:5
+msgid "Keep as body"
+msgstr ""
+
+#: apps/importer/models.py:6
+msgid "Keep as summary"
+msgstr ""
+
+#: apps/importer/models.py:7
+msgid "Keep as deep dive"
+msgstr ""
+
+#: apps/importer/models.py:8
+msgid "Strip"
+msgstr ""
+
+#: apps/importer/models.py:13 apps/search/registry.py:29
+msgid "Story"
+msgstr ""
+
+#: apps/importer/models.py:13 apps/search/registry.py:30
+msgid "Study"
+msgstr ""
+
+#: apps/importer/models.py:13 apps/search/registry.py:31
+msgid "Page"
+msgstr ""
+
+#: apps/importer/models.py:16
+msgid "target"
+msgstr ""
+
+#: apps/importer/models.py:18
+msgid "file pattern"
+msgstr ""
+
+#: apps/importer/models.py:21
+msgid "Relative to the directory passed to the command."
+msgstr ""
+
+#: apps/importer/models.py:24
+msgid "exclude pattern"
+msgstr ""
+
+#: apps/importer/models.py:26
+msgid "content language"
+msgstr ""
+
+#: apps/importer/models.py:28
+msgid "front-matter filters"
+msgstr ""
+
+#: apps/importer/models.py:31
+msgid ""
+"Only import files whose front-matter matches, e.g. {\"status\": "
+"\"published\"}."
+msgstr ""
+
+#: apps/importer/models.py:34
+msgid "front-matter mapping"
+msgstr ""
+
+#: apps/importer/models.py:38
+msgid ""
+"Front-matter key → model field, e.g. {\"title\": \"title\", \"description\": "
+"\"summary\", \"tags\": \"tags\", \"company\": \"experience\"}. “experience” "
+"matches an Experience by organization name."
+msgstr ""
+
+#: apps/importer/models.py:43
+msgid "text before the first heading"
+msgstr ""
+
+#: apps/importer/models.py:49
+msgid "headings without a rule"
+msgstr ""
+
+#: apps/importer/models.py:52
+msgid "section heading level"
+msgstr ""
+
+#: apps/importer/models.py:52
+msgid "2 means sections start at “## ”."
+msgstr ""
+
+#: apps/importer/models.py:54
+msgid "publish imported items"
+msgstr ""
+
+#: apps/importer/models.py:55
+msgid "overwrite existing items"
+msgstr ""
+
+#: apps/importer/models.py:58
+msgid "import profile"
+msgstr ""
+
+#: apps/importer/models.py:59
+msgid "import profiles"
+msgstr ""
+
+#: apps/importer/models.py:71
+msgid "heading pattern"
+msgstr ""
+
+#: apps/importer/models.py:73
+msgid "Case-insensitive regular expression matched against the heading text."
+msgstr ""
+
+#: apps/importer/models.py:75
+msgid "action"
+msgstr ""
+
+#: apps/importer/models.py:77
+msgid "rename heading to"
+msgstr ""
+
+#: apps/importer/models.py:80
+msgid "Optional public heading for kept sections."
+msgstr ""
+
+#: apps/importer/models.py:83
+msgid "The first matching rule wins."
+msgstr ""
+
+#: apps/importer/models.py:88
+msgid "section rule"
+msgstr ""
+
+#: apps/importer/models.py:89
+msgid "section rules"
+msgstr ""
+
+#: apps/portfolio/models.py:22
+#, python-format
+msgid "File is larger than %(mb)s MB."
+msgstr ""
+
+#: apps/portfolio/models.py:28 apps/stories/models.py:20
+msgid "featured"
+msgstr ""
+
+#: apps/portfolio/models.py:38
+msgid "file (PDF or HTML)"
+msgstr ""
+
+#: apps/portfolio/models.py:42
+msgid "HTML files are shown in a sandboxed frame; make them self-contained."
+msgstr ""
+
+#: apps/portfolio/models.py:44
+msgid "cover image"
+msgstr ""
+
+#: apps/portfolio/models.py:45
+msgid "external link"
+msgstr ""
+
+#: apps/portfolio/models.py:46
+msgid "extracted text"
+msgstr ""
+
+#: apps/portfolio/models.py:53
+msgid "Markdown with optional ```chart, ```table and ```resources blocks."
+msgstr ""
+
+#: apps/portfolio/models.py:59
+msgid "study"
+msgstr ""
+
+#: apps/portfolio/models.py:60
+msgid "studies"
+msgstr ""
+
+#: apps/search/apps.py:7 templates/partials/header.html:20
+#: templates/partials/search_box.html:4 templates/partials/search_box.html:6
+#: templates/partials/search_dock.html:7 templates/partials/search_dock.html:12
+#: templates/search/search.html:4 templates/search/search.html:8
+msgid "Search"
+msgstr ""
+
+#: apps/search/registry.py:25
+msgid "Skill"
+msgstr ""
+
+#: apps/search/registry.py:26
+msgid "Tool"
+msgstr ""
+
+#: apps/search/registry.py:28
+msgid "Certification"
+msgstr ""
+
+#: apps/stories/models.py:30 apps/stories/models.py:38
+msgid "story"
+msgstr ""
+
+#: apps/stories/models.py:32
+msgid "deep dive"
+msgstr ""
+
+#: apps/stories/models.py:32
+msgid "Optional technical detail, shown collapsed."
+msgstr ""
+
+#: apps/stories/models.py:39
+msgid "stories"
+msgstr ""
+
+#: config/settings/base.py:194
+msgid "Portfolio admin"
+msgstr ""
+
+#: config/settings/base.py:219
+msgid "View site"
+msgstr ""
+
+#: config/settings/base.py:222
+msgid "Rebuild search index"
+msgstr ""
+
+#: templates/agent/_error.html:3
+msgid "Too many questions for now. Please try again later (about 20 per hour)."
+msgstr ""
+
+#: templates/agent/_error.html:5
+msgid "Please type a question."
+msgstr ""
+
+#: templates/agent/_error.html:7
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: templates/agent/_form.html:10
+msgid "Your question"
+msgstr ""
+
+#: templates/agent/_form.html:12
+msgid "Ask a question…"
+msgstr ""
+
+#: templates/agent/_form.html:13
+msgid "Ask"
+msgstr ""
+
+#: templates/agent/_form.html:18 templates/partials/agent_bubble.html:29
+msgid "Thinking…"
+msgstr ""
+
+#: templates/agent/_tool_chips.html:3
+msgid "Tools used"
+msgstr ""
+
+#: templates/agent/agent.html:14
+msgid "The assistant is currently disabled."
+msgstr ""
+
+#: templates/agent/agent.html:17
+msgid "Example questions"
+msgstr ""
+
+#: templates/agent/agent.html:30
+msgid "Start a new conversation"
+msgstr ""
+
+#: templates/artifacts/error.html:1
+#, python-format
+msgid "Invalid %(kind)s block: %(error)s"
+msgstr ""
+
+#: templates/base.html:51
+msgid "Searching the CV…"
+msgstr ""
+
+#: templates/base.html:52
+msgid "Checking open data…"
+msgstr ""
+
+#: templates/base.html:53
+msgid "Reading project docs…"
+msgstr ""
+
+#: templates/base.html:54
+msgid "Writing an answer…"
+msgstr ""
+
+#: templates/base.html:55
+msgid "Chart could not be rendered."
+msgstr ""
+
+#: templates/base.html:60
+msgid "Skip to content"
+msgstr ""
+
+#: templates/core/contact.html:34
+msgid "Send message"
+msgstr ""
+
+#: templates/core/home.html:22
+msgid "Download CV (PDF)"
+msgstr ""
+
+#: templates/core/home.html:23
+msgid "Get in touch"
+msgstr ""
+
+#: templates/core/home.html:30
+msgid "Topics"
+msgstr ""
+
+#: templates/core/home.html:32
+msgid "More topics"
+msgstr ""
+
+#: templates/core/home.html:35
+msgid "Sections"
+msgstr ""
+
+#: templates/core/home.html:45
+msgid "View all"
+msgstr ""
+
+#: templates/core/page.html:18
+msgid ""
+"Documentation for this site has not been published yet. Create a page with "
+"the slug “docs” in the admin."
+msgstr ""
+
+#: templates/core/page.html:20
+msgid "View the source code on GitHub"
+msgstr ""
+
+#: templates/core/page.html:25 templates/partials/footer.html:8
+msgid "Source code"
+msgstr ""
+
+#: templates/core/ratelimited.html:4 templates/core/ratelimited.html:8
+msgid "Too many requests"
+msgstr ""
+
+#: templates/core/ratelimited.html:9
+msgid "Please wait a moment and try again."
+msgstr ""
+
+#: templates/core/ratelimited.html:11
+msgid "Back to home"
+msgstr ""
+
+#: templates/core/tag_detail.html:9 templates/search/_results.html:3
+#, python-format
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/core/tag_detail.html:22
+msgid "Nothing tagged with this yet."
+msgstr ""
+
+#: templates/cv/experience_detail.html:20
+msgid "Highlights"
+msgstr ""
+
+#: templates/partials/agent_bubble.html:6
+msgid "Ask the assistant"
+msgstr ""
+
+#: templates/partials/agent_bubble.html:17
+msgid "Open full chat"
+msgstr ""
+
+#: templates/partials/agent_bubble.html:18
+msgid "Close"
+msgstr ""
+
+#: templates/partials/header.html:9
+msgid "Menu"
+msgstr ""
+
+#: templates/partials/header.html:11
+msgid "Main"
+msgstr ""
+
+#: templates/partials/header.html:23 templates/partials/header.html:26
+msgid "Language"
+msgstr ""
+
+#: templates/partials/header.html:34
+msgid "Toggle dark mode"
+msgstr ""
+
+#: templates/partials/search_box.html:3 templates/partials/search_dock.html:6
+msgid "Search skills, tools, experience, stories, studies…"
+msgstr ""
+
+#: templates/partials/story_cards.html:13
+#: templates/partials/study_cards.html:14
+msgid "Nothing here yet."
+msgstr ""
+
+#: templates/portfolio/study_detail.html:20
+msgid "Open file"
+msgstr ""
+
+#: templates/portfolio/study_detail.html:21
+msgid "External link"
+msgstr ""
+
+#: templates/search/_results.html:19
+msgid "No matches."
+msgstr ""
+
+#: templates/search/search.html:12
+msgid "Filter by type"
+msgstr ""
+
+#: templates/search/search.html:13
+msgid "All"
+msgstr ""
+
+#: templates/sections/agent.html:7
+msgid "Open the full assistant"
+msgstr ""
+
+#: templates/sections/experience.html:20 templates/sections/experience.html:22
+msgid "More"
+msgstr ""
+
+#: templates/stories/story_detail.html:19
+msgid "Deep dive"
+msgstr ""
+
+#: templates/stories/story_detail.html:25
+msgid "Related stories"
+msgstr ""

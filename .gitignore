@@ -1,0 +1,52 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Runtime data: never commit databases, uploads, caches or backups
+var/
+*.sqlite3
+*.sqlite3-*
+*.db
+media/
+staticfiles/
+backups/
+*.log
+*.zip
+*.tar.gz
+
+# Secrets and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_*
+known_hosts
+
+# Personal content and private import data
+private/
+content/
+*.resume.json
+resume*.json
+!fixtures/demo/resume*.json
+
+# Rendered deploy configs (commit only *.template)
+deploy/**/*.conf
+!deploy/**/*.conf.template
+deploy/**/*.service
+!deploy/**/*.service.template
+
+# Compiled translations are built during deploy
+*.mo
+
+# Editors / OS
+.idea/
+.vscode/
+.cursor/
+.DS_Store

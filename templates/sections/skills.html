@@ -1,0 +1,19 @@
+{% load portfolio %}
+{% if full %}
+<div class="term-groups">
+  {% for category, items in data.skill_groups.items %}
+    <div class="term-group">
+      {% if category %}<h3 class="term-group__title">{{ category }}</h3>{% endif %}
+      <ul class="chips">
+        {% for skill in items %}<li><a class="chip" href="{{ skill.get_absolute_url }}">{{ skill|tr:"name" }}{% if skill.level %} <span class="chip__level" aria-label="level {{ skill.level }}/5">{% for i in "12345" %}{% if forloop.counter <= skill.level %}●{% else %}○{% endif %}{% endfor %}</span>{% endif %}</a></li>{% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<ul class="chips chips--dense">
+  {% for category, items in data.skill_groups.items %}
+    {% for skill in items %}<li><a class="chip" href="{{ skill.get_absolute_url }}">{{ skill|tr:"name" }}</a></li>{% endfor %}
+  {% endfor %}
+</ul>
+{% endif %}

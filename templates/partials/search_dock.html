@@ -1,0 +1,14 @@
+{% load i18n %}
+<div class="search-dock" data-search-dock>
+  <div id="search-dock-results" class="search-dock__results" aria-live="polite"></div>
+  <form class="search-dock__form" action="{% url 'search' %}" method="get" role="search">
+    <input type="search" name="q" value="{{ query|default:'' }}"
+           placeholder="{% translate 'Search skills, tools, experience, stories, studies…' %}"
+           aria-label="{% translate 'Search' %}" autocomplete="off"
+           hx-get="{% url 'search' %}"
+           hx-trigger="input changed delay:250ms, search"
+           hx-target="#search-dock-results"
+           hx-push-url="false">
+    <button type="submit">{% translate "Search" %}</button>
+  </form>
+</div>

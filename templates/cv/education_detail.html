@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n portfolio %}
+
+{% block title %}{{ obj|tr:"degree" }} · {{ site.owner_name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs"><a href="{{ section.get_absolute_url }}">{{ section.display_label }}</a></nav>
+<article class="detail">
+  <header class="page-header">
+    {% if obj.period %}<p class="card__eyebrow">{{ obj.period }}</p>{% endif %}
+    <h1>{{ obj|tr:"degree" }}</h1>
+    <p class="card__subtitle">
+      {% if obj.institution_url %}<a href="{{ obj.institution_url }}" rel="noopener" target="_blank">{{ obj.institution }}</a>{% else %}{{ obj.institution }}{% endif %}
+      {% if obj|tr:"field" %} · {{ obj|tr:"field" }}{% endif %}
+    </p>
+  </header>
+  {% if obj|tr:"description" %}<div class="prose">{{ obj|tr:"description"|artifacts }}</div>{% endif %}
+  {% include "partials/tags.html" with tags=obj.tags.all %}
+</article>
+{% endblock %}

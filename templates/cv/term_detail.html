@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n portfolio %}
+
+{% block title %}{{ obj|tr:"name" }} · {{ site.owner_name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs"><a href="{{ section.get_absolute_url }}">{{ section.display_label }}</a></nav>
+<article class="detail">
+  <header class="page-header">
+    {% if obj|tr:"category" %}<p class="card__eyebrow">{{ obj|tr:"category" }}</p>{% endif %}
+    <h1>{{ obj|tr:"name" }}</h1>
+    {% if obj.url %}<p><a href="{{ obj.url }}" rel="noopener" target="_blank">{{ obj.url }}</a></p>{% endif %}
+  </header>
+  {% if obj|tr:"description" %}<div class="prose">{{ obj|tr:"description"|artifacts }}</div>{% endif %}
+  {% include "partials/tags.html" with tags=obj.tags.all %}
+
+  {% if experiences %}
+    <h2 class="subheading">{% section_label "experience" %}</h2>
+    <ul class="plain-list">
+      {% for exp in experiences %}<li><a href="{{ exp.get_absolute_url }}">{{ exp|tr:"role" }} · {{ exp.organization }}</a> <span class="muted">{{ exp.period }}</span></li>{% endfor %}
+    </ul>
+  {% endif %}
+  {% if stories %}
+    <h2 class="subheading">{% section_label "stories" %}</h2>
+    {% include "partials/story_cards.html" %}
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n portfolio %}
+
+{% block title %}{{ tag.display_name }} · {{ site.owner_name }}{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>#{{ tag.display_name }}</h1>
+  <p class="section-intro">{% blocktranslate count counter=results|length %}{{ counter }} result{% plural %}{{ counter }} results{% endblocktranslate %}</p>
+</header>
+{% if results %}
+  <div class="cards">
+    {% for doc in results %}
+        <a class="card search-hit" href="{{ doc.url }}">
+        <p class="card__eyebrow">{{ doc.kind }}</p>
+        <h2 class="card__title">{{ doc.title }}</h2>
+        {% if doc.summary %}<p class="card__text">{{ doc.summary|truncatewords:30 }}</p>{% endif %}
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  {% translate "Nothing tagged with this yet." as empty_label %}
+  {% include "partials/empty.html" with message=empty_label %}
+{% endif %}
+{% endblock %}

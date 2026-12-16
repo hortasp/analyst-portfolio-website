@@ -1,0 +1,20 @@
+{% load i18n portfolio %}
+{% if query or active_tags %}
+  <p class="muted">{% blocktranslate count counter=count %}{{ counter }} result{% plural %}{{ counter }} results{% endblocktranslate %}</p>
+{% endif %}
+{% for label, items in groups %}
+  <section class="search-group">
+    <h2>{{ label }}</h2>
+    <div class="cards">
+      {% for doc in items %}
+        <a class="card search-hit" href="{{ doc.url }}">
+          <h3 class="card__title">{{ doc.title }}</h3>
+          {% if doc.snippet %}<p class="card__text">{{ doc.snippet|highlight }}</p>
+          {% elif doc.summary %}<p class="card__text">{{ doc.summary|truncatewords:30 }}</p>{% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% empty %}
+  {% if query or active_tags %}{% translate "No matches." as empty_label %}{% include "partials/empty.html" with message=empty_label %}{% endif %}
+{% endfor %}

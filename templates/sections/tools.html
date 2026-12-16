@@ -1,0 +1,19 @@
+{% load portfolio %}
+{% if full %}
+<div class="term-groups">
+  {% for category, items in data.tool_groups.items %}
+    <div class="term-group">
+      {% if category %}<h3 class="term-group__title">{{ category }}</h3>{% endif %}
+      <ul class="chips">
+        {% for tool in items %}<li><a class="chip chip--tool" href="{{ tool.get_absolute_url }}">{{ tool|tr:"name" }}</a></li>{% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<ul class="chips chips--dense">
+  {% for category, items in data.tool_groups.items %}
+    {% for tool in items %}<li><a class="chip chip--tool" href="{{ tool.get_absolute_url }}">{{ tool|tr:"name" }}</a></li>{% endfor %}
+  {% endfor %}
+</ul>
+{% endif %}

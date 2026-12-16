@@ -82,6 +82,29 @@ def test_home_search_dock_and_spanish_chrome(client, demo):
     assert b"Buscar" in es_home.content
 
 
+@pytest.mark.django_db
+def test_splash_page_replaces_site(client, demo):
+    site = SiteSettings.load()
+    site.splash_enabled = True
+    site.set_current_language("en")
+    site.splash_message = "Down for a bit."
+    site.set_current_language("es")
+    site.splash_message = "Volvemos pronto."
+    site.save()
+
+    en = client.get("/en/")
+    assert en.status_code == 200
+    assert b"Down for a bit." in en.content
+    assert b"splash-page" in en.content
+    assert b"home-section" not in en.content
+
+    es = client.get("/es/")
+    assert es.status_code == 200
+    assert b"Volvemos pronto." in es.content
+
+    assert client.get(reverse("healthz")).status_code == 200
+
+
 def test_artifact_chart_roundtrip():
     md = (
         "Intro\n\n```chart\n"

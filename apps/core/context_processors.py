@@ -4,8 +4,29 @@ from .models import NavSection, Page, SiteSettings, SocialLink, ThemeSettings
 
 
 def site(request):
-    if request.path.startswith("/" + settings.ADMIN_URL):
+    if request.path.startswith("/" + settings.ADMIN_URL.lstrip("/")):
         return {}
+
+    site_settings = SiteSettings.load()
+    theme = ThemeSettings.load()
+    # Splash page only needs site + theme; skip nav/agent queries.
+    if site_settings.splash_enabled:
+        return {
+            "site": site_settings,
+            "theme": theme,
+            "site_noindex": True,
+            "nav_sections": [],
+            "visible_sections": set(),
+            "social_links": [],
+            "nav_pages": [],
+            "agent_config": None,
+            "agent_enabled": False,
+            "agent_fab_messages": [],
+            "turnstile_site_key": "",
+            "project_source_url": settings.PROJECT_SOURCE_URL,
+            "project_source_author": settings.PROJECT_SOURCE_AUTHOR,
+        }
+
     from apps.agent.models import AgentConfig
 
     sections = list(NavSection.objects.filter(visible=True).prefetch_related("translations"))
@@ -18,8 +39,8 @@ def site(request):
 
         fab_messages = session_messages(request)
     return {
-        "site": SiteSettings.load(),
-        "theme": ThemeSettings.load(),
+        "site": site_settings,
+        "theme": theme,
         "nav_sections": [
             s for s in sections if s.show_in_nav and (s.key != "agent" or agent.enabled)
         ],

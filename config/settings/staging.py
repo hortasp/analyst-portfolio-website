@@ -6,9 +6,7 @@ from .base import *  # noqa: F403
 from .base import SECRET_KEY, env_bool, env_int
 
 if not SECRET_KEY or len(SECRET_KEY) < 40:
-    raise ImproperlyConfigured(
-        "DJANGO_SECRET_KEY must be set to a long random value in staging."
-    )
+    raise ImproperlyConfigured("DJANGO_SECRET_KEY must be set to a long random value in staging.")
 
 # Visible error pages for debugging — only safe because staging is basic-auth gated in nginx.
 DEBUG = True

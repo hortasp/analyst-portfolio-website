@@ -3,7 +3,7 @@
   <div id="search-dock-results" class="search-dock__results" aria-live="polite"></div>
   <form class="search-dock__form" action="{% url 'search' %}" method="get" role="search">
     <input type="search" name="q" value="{{ query|default:'' }}"
-           placeholder="{% translate 'Search skills, tools, experience, stories, studies…' %}"
+           placeholder="{% translate 'Search the site… (staging OK)' %}"
            aria-label="{% translate 'Search' %}" autocomplete="off"
            hx-get="{% url 'search' %}"
            hx-trigger="input changed delay:250ms, search"

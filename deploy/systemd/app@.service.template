@@ -1,8 +1,13 @@
 # Install as /etc/systemd/system/${APP_NAME}@.service
-# Instances: systemctl enable --now ${APP_NAME}@production
-#            systemctl enable --now ${APP_NAME}@staging
+# Instances (coexist on one host):
+#   systemctl enable --now ${APP_NAME}@production
+#   systemctl enable --now ${APP_NAME}@staging
 #
-# Each instance reads /etc/${APP_NAME}/%i.env and uses /var/lib/${APP_NAME}/%i/
+# Each instance:
+#   env:  /etc/${APP_NAME}/%i.env
+#   data: /var/lib/${APP_NAME}/%i
+#   code: /opt/${APP_NAME}/current-%i
+#   sock: /run/${APP_NAME}-%i/gunicorn.sock
 
 [Unit]
 Description=Analyst portfolio (%i)
@@ -13,14 +18,14 @@ Requires=network.target
 Type=notify
 User=deploy
 Group=deploy
-WorkingDirectory=/opt/${APP_NAME}/current
+WorkingDirectory=/opt/${APP_NAME}/current-%i
 EnvironmentFile=/etc/${APP_NAME}/%i.env
 Environment=DJANGO_SETTINGS_MODULE=config.settings.prod
 Environment=DATA_DIR=/var/lib/${APP_NAME}/%i
-RuntimeDirectory=${APP_NAME}
+RuntimeDirectory=${APP_NAME}-%i
 RuntimeDirectoryMode=0755
-ExecStart=/opt/${APP_NAME}/current/.venv/bin/gunicorn config.wsgi:application \
-    --bind unix:/run/${APP_NAME}/gunicorn.sock \
+ExecStart=/opt/${APP_NAME}/current-%i/.venv/bin/gunicorn config.wsgi:application \
+    --bind unix:/run/${APP_NAME}-%i/gunicorn.sock \
     --workers 3 \
     --timeout 120 \
     --access-logfile - \
@@ -34,7 +39,7 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=full
 ProtectHome=true
-ReadWritePaths=/var/lib/${APP_NAME}/%i /run/${APP_NAME}
+ReadWritePaths=/var/lib/${APP_NAME}/%i /run/${APP_NAME}-%i
 
 [Install]
 WantedBy=multi-user.target

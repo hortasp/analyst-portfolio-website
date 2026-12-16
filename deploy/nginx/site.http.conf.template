@@ -1,0 +1,53 @@
+# HTTP-only vhost for first install (before certificates exist).
+# Required: DOMAIN APP_NAME ENV_NAME STATIC_ROOT MEDIA_ROOT
+# After DNS points here, run: certbot --nginx -d ${DOMAIN}
+# then re-render site.conf.template (or let certbot edit this file).
+
+upstream ${APP_NAME}_${ENV_NAME}_gunicorn {
+    server unix:/run/${APP_NAME}-${ENV_NAME}/gunicorn.sock fail_timeout=0;
+}
+
+limit_req_zone $binary_remote_addr zone=${APP_NAME}_${ENV_NAME}_agent:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=${APP_NAME}_${ENV_NAME}_contact:10m rate=5r/h;
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ${DOMAIN};
+
+    client_max_body_size 30m;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location /static/ {
+        alias ${STATIC_ROOT}/;
+        access_log off;
+        expires 7d;
+    }
+
+    location /media/ {
+        alias ${MEDIA_ROOT}/;
+        access_log off;
+    }
+
+    location ~ ^/(en|es)/assistant/ask/?$ {
+        limit_req zone=${APP_NAME}_${ENV_NAME}_agent burst=5 nodelay;
+        include proxy_params;
+        proxy_pass http://${APP_NAME}_${ENV_NAME}_gunicorn;
+        proxy_read_timeout 120s;
+    }
+
+    location ~ ^/(en|es)/contact/?$ {
+        limit_req zone=${APP_NAME}_${ENV_NAME}_contact burst=2 nodelay;
+        include proxy_params;
+        proxy_pass http://${APP_NAME}_${ENV_NAME}_gunicorn;
+    }
+
+    location / {
+        include proxy_params;
+        proxy_pass http://${APP_NAME}_${ENV_NAME}_gunicorn;
+        proxy_read_timeout 60s;
+    }
+}

@@ -45,7 +45,7 @@ Repository variables:
 | --- | --- |
 | `STAGING_ENABLED` | `true` to deploy develop → staging |
 | `APP_NAME` | Defaults to `portfolio` |
-| `STAGING_HEALTH_URL` / `PRODUCTION_HEALTH_URL` | Health check URLs used by `deploy.sh` |
+| `STAGING_HEALTH_URL` / `PRODUCTION_HEALTH_URL` | Per-host `/healthz` URLs (staging and production use different hostnames on a shared droplet) |
 
 ## Local workflow
 

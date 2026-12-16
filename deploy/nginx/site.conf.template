@@ -1,13 +1,14 @@
-# Render with envsubst. Required variables:
-#   DOMAIN APP_NAME APP_PORT STATIC_ROOT MEDIA_ROOT
-# Optional: MEDIA_SUBDOMAIN (leave empty to serve HTML uploads from the same host)
+# Production (or any public) vhost. Render with envsubst.
+# Required: DOMAIN APP_NAME ENV_NAME STATIC_ROOT MEDIA_ROOT
+# Socket: /run/${APP_NAME}-${ENV_NAME}/gunicorn.sock
+# Safe on shared hosts: only matches server_name ${DOMAIN}; does not touch other sites.
 
-upstream ${APP_NAME}_gunicorn {
-    server unix:/run/${APP_NAME}/gunicorn.sock fail_timeout=0;
+upstream ${APP_NAME}_${ENV_NAME}_gunicorn {
+    server unix:/run/${APP_NAME}-${ENV_NAME}/gunicorn.sock fail_timeout=0;
 }
 
-limit_req_zone $binary_remote_addr zone=${APP_NAME}_agent:10m rate=10r/m;
-limit_req_zone $binary_remote_addr zone=${APP_NAME}_contact:10m rate=5r/h;
+limit_req_zone $binary_remote_addr zone=${APP_NAME}_${ENV_NAME}_agent:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=${APP_NAME}_${ENV_NAME}_contact:10m rate=5r/h;
 
 server {
     listen 80;
@@ -50,7 +51,6 @@ server {
         access_log off;
         expires 1d;
         add_header Cache-Control "public";
-        # HTML uploads: sandbox so scripts cannot touch the parent origin.
         location ~* \.(html|htm)$ {
             alias ${MEDIA_ROOT}/;
             default_type text/html;
@@ -60,21 +60,21 @@ server {
     }
 
     location ~ ^/(en|es)/assistant/ask/?$ {
-        limit_req zone=${APP_NAME}_agent burst=5 nodelay;
+        limit_req zone=${APP_NAME}_${ENV_NAME}_agent burst=5 nodelay;
         include proxy_params;
-        proxy_pass http://${APP_NAME}_gunicorn;
+        proxy_pass http://${APP_NAME}_${ENV_NAME}_gunicorn;
         proxy_read_timeout 120s;
     }
 
     location ~ ^/(en|es)/contact/?$ {
-        limit_req zone=${APP_NAME}_contact burst=2 nodelay;
+        limit_req zone=${APP_NAME}_${ENV_NAME}_contact burst=2 nodelay;
         include proxy_params;
-        proxy_pass http://${APP_NAME}_gunicorn;
+        proxy_pass http://${APP_NAME}_${ENV_NAME}_gunicorn;
     }
 
     location / {
         include proxy_params;
-        proxy_pass http://${APP_NAME}_gunicorn;
+        proxy_pass http://${APP_NAME}_${ENV_NAME}_gunicorn;
         proxy_read_timeout 60s;
     }
 }

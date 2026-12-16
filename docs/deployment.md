@@ -2,42 +2,141 @@
 
 Templates live in `deploy/`. They contain **placeholders only** — never commit rendered configs with your domain or secrets.
 
-## First-time bootstrap
+The layout is designed to **coexist with other sites on the same Ubuntu droplet**: each environment gets its own hostname, data directory, gunicorn unix socket, and `current-*` symlink. Bootstrap does **not** force-enable UFW or remove other nginx sites.
 
-On a fresh Ubuntu droplet, as root:
+## Layout on the server
 
-```bash
-export APP_NAME=portfolio
-export DOMAIN=example.com
-export REPO_URL=git@github.com:hortasp/analyst-portfolio-website.git
-export ENV_NAME=production
-bash deploy/bootstrap.sh
+```text
+/opt/portfolio/
+  repo/                    # git mirror for deploy.sh
+  releases/<sha>/          # unpacked releases (shared by SHA)
+  current-production → …
+  current-staging → …
+/var/lib/portfolio/production/   # DB, media, static, cache
+/var/lib/portfolio/staging/
+/etc/portfolio/production.env
+/etc/portfolio/staging.env
+/etc/nginx/sites-enabled/portfolio-production
+/etc/nginx/sites-enabled/portfolio-staging
+/run/portfolio-production/gunicorn.sock
+/run/portfolio-staging/gunicorn.sock
 ```
 
-Then:
+Systemd instances: `portfolio@production`, `portfolio@staging`.
 
-1. Edit `/etc/portfolio/production.env` (API keys, SMTP, admin URL).
-2. Add the droplet’s deploy key to GitHub and set Environment secrets (`SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`, `SSH_FINGERPRINT`).
-3. Push to `main` (or run the production deploy workflow manually).
+## Shared droplet: first-time setup
 
-## What the templates do
+Pick **two hostnames** that are not already used by other vhosts (check with `sudo nginx -T | grep server_name`).
+
+1. Point DNS A/AAAA for both hosts at the droplet.
+2. Clone the repo somewhere (HTTPS is fine for a public repo):
+
+```bash
+git clone https://github.com/hortasp/analyst-portfolio-website.git
+cd analyst-portfolio-website
+```
+
+3. As **root**:
+
+```bash
+sudo -i
+export APP_NAME=portfolio
+export DOMAIN=portfolio.example.com                 # production hostname
+export STAGING_DOMAIN=portfolio-staging.example.com # optional but recommended
+export REPO_URL=https://github.com/hortasp/analyst-portfolio-website.git
+# Do NOT set MANAGE_UFW=1 on a shared box unless you intend to reconfigure UFW.
+bash /home/pedro/analyst-portfolio-website/deploy/bootstrap.sh
+```
+
+Or install one environment at a time:
+
+```bash
+export APP_NAME=portfolio REPO_URL=https://github.com/hortasp/analyst-portfolio-website.git
+export DOMAIN=portfolio.example.com ENV_NAME=production
+bash deploy/install-env.sh
+
+export DOMAIN=portfolio-staging.example.com ENV_NAME=staging
+bash deploy/install-env.sh
+```
+
+4. Edit secrets:
+
+```bash
+nano /etc/portfolio/production.env
+nano /etc/portfolio/staging.env   # SITE_NOINDEX should already be true
+```
+
+Save each file’s `ADMIN_URL`.
+
+5. Deploy code + start services:
+
+```bash
+SHA=$(git -C /opt/portfolio/repo rev-parse HEAD)
+
+sudo -u deploy env APP_NAME=portfolio \
+  HEALTH_URL=https://portfolio.example.com/healthz \
+  /opt/portfolio/repo/deploy/deploy.sh production "$SHA"
+sudo systemctl enable --now portfolio@production
+
+sudo -u deploy env APP_NAME=portfolio \
+  HEALTH_URL=https://portfolio-staging.example.com/healthz \
+  /opt/portfolio/repo/deploy/deploy.sh staging "$SHA"
+sudo systemctl enable --now portfolio@staging
+```
+
+6. Seed **each** environment once (separate databases):
+
+```bash
+cd /opt/portfolio/current-production
+set -a; source /etc/portfolio/production.env; set +a
+.venv/bin/python manage.py load_demo
+.venv/bin/python manage.py createsuperuser
+.venv/bin/python manage.py create_totp_device <username>
+
+cd /opt/portfolio/current-staging
+set -a; source /etc/portfolio/staging.env; set +a
+.venv/bin/python manage.py load_demo
+.venv/bin/python manage.py createsuperuser
+```
+
+Staging nginx uses **HTTP basic auth**; the password is printed the first time `install-env.sh` runs for staging (or set `HTPASSWD_USER` / `HTPASSWD_PASS`).
+
+## What the scripts do
 
 | File | Role |
 | --- | --- |
-| `nginx/site.conf.template` | TLS, static/media, rate limits, HTML CSP sandbox |
-| `nginx/staging.conf.template` | Same + basic auth + `noindex` |
-| `systemd/app@.service.template` | Gunicorn unit per environment |
-| `deploy.sh` | Backup → sync → migrate → compilemessages → collectstatic → restart → health check → rollback |
-| `backup.sh` | SQLite `.backup` + media tarball, optional Spaces upload |
+| `bootstrap.sh` | Install packages; call `install-env` for production (+ staging if `STAGING_DOMAIN` set). Shared-host safe (no UFW force, no deleting other sites). |
+| `install-env.sh` | One env: dirs, env file, systemd unit, nginx vhost for **that hostname only**, certbot, backup timer. |
+| `nginx/site.http.conf.template` | HTTP-only vhost until certificates exist. |
+| `nginx/site.conf.template` | Production TLS vhost. |
+| `nginx/staging.conf.template` | Staging TLS + basic auth + `noindex`. |
+| `systemd/app@.service.template` | Per-instance working dir + socket (`current-%i`, `portfolio-%i`). |
+| `deploy.sh` | Release → migrate → compilemessages → collectstatic → `current-$ENV` → restart → health check. |
+| `backup.sh` | SQLite `.backup` + media tarball. |
 
-## Staging on the same droplet
+## GitHub Actions
 
-Create `/etc/portfolio/staging.env` with its own `DATA_DIR`, set `SITE_NOINDEX=true`, render `staging.conf.template`, and set repository variable `STAGING_ENABLED=true`.
+Same as before: Environment secrets for SSH, plus:
+
+| Variable | Example |
+| --- | --- |
+| `PRODUCTION_HEALTH_URL` | `https://portfolio.example.com/healthz` |
+| `STAGING_HEALTH_URL` | `https://portfolio-staging.example.com/healthz` |
+| `STAGING_ENABLED` | `true` when staging is ready |
+| `APP_NAME` | `portfolio` |
+
+## Dedicated empty droplet
+
+Only if this machine has no other sites and you want the script to manage the firewall:
+
+```bash
+export MANAGE_UFW=1
+bash deploy/bootstrap.sh
+```
 
 ## What must never be public
 
-- `.env` / `/etc/<app>/*.env`
+- `.env` / `/etc/<app>/*.env` / htpasswd files
 - SSH keys, droplet IPs in the repo
 - `db.sqlite3`, `media/`, backups, conversation logs
-- Personal CV / interview content
 - Rendered nginx configs (commit only `*.template`)

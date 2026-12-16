@@ -1,12 +1,13 @@
-# Staging variant: basic auth + noindex. Extra variables: HTPASSWD_FILE
-# Render with envsubst after generating the htpasswd file.
+# Staging vhost: basic auth + noindex. Extra variable: HTPASSWD_FILE
+# Required: DOMAIN APP_NAME ENV_NAME STATIC_ROOT MEDIA_ROOT HTPASSWD_FILE
+# Use ENV_NAME=staging. Does not modify other nginx sites.
 
-upstream ${APP_NAME}_gunicorn {
-    server unix:/run/${APP_NAME}/gunicorn.sock fail_timeout=0;
+upstream ${APP_NAME}_${ENV_NAME}_gunicorn {
+    server unix:/run/${APP_NAME}-${ENV_NAME}/gunicorn.sock fail_timeout=0;
 }
 
-limit_req_zone $binary_remote_addr zone=${APP_NAME}_agent:10m rate=10r/m;
-limit_req_zone $binary_remote_addr zone=${APP_NAME}_contact:10m rate=5r/h;
+limit_req_zone $binary_remote_addr zone=${APP_NAME}_${ENV_NAME}_agent:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=${APP_NAME}_${ENV_NAME}_contact:10m rate=5r/h;
 
 server {
     listen 80;
@@ -59,20 +60,20 @@ server {
     }
 
     location ~ ^/(en|es)/assistant/ask/?$ {
-        limit_req zone=${APP_NAME}_agent burst=5 nodelay;
+        limit_req zone=${APP_NAME}_${ENV_NAME}_agent burst=5 nodelay;
         include proxy_params;
-        proxy_pass http://${APP_NAME}_gunicorn;
+        proxy_pass http://${APP_NAME}_${ENV_NAME}_gunicorn;
         proxy_read_timeout 120s;
     }
 
     location ~ ^/(en|es)/contact/?$ {
-        limit_req zone=${APP_NAME}_contact burst=2 nodelay;
+        limit_req zone=${APP_NAME}_${ENV_NAME}_contact burst=2 nodelay;
         include proxy_params;
-        proxy_pass http://${APP_NAME}_gunicorn;
+        proxy_pass http://${APP_NAME}_${ENV_NAME}_gunicorn;
     }
 
     location / {
         include proxy_params;
-        proxy_pass http://${APP_NAME}_gunicorn;
+        proxy_pass http://${APP_NAME}_${ENV_NAME}_gunicorn;
     }
 }

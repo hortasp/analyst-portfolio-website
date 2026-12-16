@@ -65,6 +65,8 @@ chmod 440 "/etc/sudoers.d/${APP_NAME}"
 if [[ -n "${REPO_URL}" && ! -d "/opt/${APP_NAME}/repo/.git" ]]; then
   sudo -u "${DEPLOY_USER}" git clone "${REPO_URL}" "/opt/${APP_NAME}/repo"
 fi
+# Avoid "dubious ownership" when root/pedro reads the deploy-owned mirror.
+git config --system --add safe.directory "/opt/${APP_NAME}/repo" 2>/dev/null || true
 
 if [[ ! -f "${ENV_FILE}" ]]; then
   cat >"${ENV_FILE}" <<EOF

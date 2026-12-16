@@ -27,8 +27,9 @@ DEPLOY_USER="${DEPLOY_USER:-deploy}"
 REPO_URL="${REPO_URL:-}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SITE_ID="${APP_NAME}-${ENV_NAME}"
-STATIC_ROOT="/var/lib/${APP_NAME}/${ENV_NAME}/static"
-MEDIA_ROOT="/var/lib/${APP_NAME}/${ENV_NAME}/media"
+DATA_ROOT="/var/lib/${APP_NAME}/${ENV_NAME}"
+STATIC_ROOT="${DATA_ROOT}/static"
+MEDIA_ROOT="${DATA_ROOT}/media"
 ENV_FILE="/etc/${APP_NAME}/${ENV_NAME}.env"
 NGINX_AVAILABLE="/etc/nginx/sites-available/${SITE_ID}"
 NGINX_ENABLED="/etc/nginx/sites-enabled/${SITE_ID}"
@@ -51,9 +52,12 @@ fi
 
 id -u "${DEPLOY_USER}" >/dev/null 2>&1 || useradd --system --create-home --shell /bin/bash "${DEPLOY_USER}"
 
-mkdir -p "/opt/${APP_NAME}" "/var/lib/${APP_NAME}/${ENV_NAME}"/{media,cache,static} \
+mkdir -p "/opt/${APP_NAME}/bin" "${DATA_ROOT}"/{media,cache,static} \
   "/etc/${APP_NAME}" "/var/backups/${APP_NAME}/${ENV_NAME}" /var/www/certbot
 chown -R "${DEPLOY_USER}:${DEPLOY_USER}" "/opt/${APP_NAME}" "/var/lib/${APP_NAME}" "/var/backups/${APP_NAME}"
+# nginx must traverse to static/; keep deploy ownership of contents
+chmod a+x "/var/lib/${APP_NAME}" "${DATA_ROOT}"
+chmod -R a+rX "${STATIC_ROOT}" 2>/dev/null || true
 
 # sudoers for this app only
 cat >"/etc/sudoers.d/${APP_NAME}" <<EOF
@@ -68,13 +72,22 @@ fi
 # Avoid "dubious ownership" when root/pedro reads the deploy-owned mirror.
 git config --system --add safe.directory "/opt/${APP_NAME}/repo" 2>/dev/null || true
 
+# Install / refresh release + first-time setup wrappers
+install -m 755 "${SCRIPT_DIR}/portfolio-release" "/opt/${APP_NAME}/bin/portfolio-release"
+install -m 755 "${SCRIPT_DIR}/portfolio-setup" "/opt/${APP_NAME}/bin/portfolio-setup"
+# Convenience symlinks when APP_NAME=portfolio
+if [[ "${APP_NAME}" == "portfolio" ]]; then
+  ln -sfn "/opt/${APP_NAME}/bin/portfolio-release" /usr/local/sbin/portfolio-release
+  ln -sfn "/opt/${APP_NAME}/bin/portfolio-setup" /usr/local/sbin/portfolio-setup
+fi
+
 if [[ ! -f "${ENV_FILE}" ]]; then
   cat >"${ENV_FILE}" <<EOF
 DJANGO_SETTINGS_MODULE=${DJANGO_SETTINGS}
 DJANGO_SECRET_KEY=$(openssl rand -hex 32)
 DJANGO_ALLOWED_HOSTS=${DOMAIN}
 DJANGO_CSRF_TRUSTED_ORIGINS=https://${DOMAIN}
-DATA_DIR=/var/lib/${APP_NAME}/${ENV_NAME}
+DATA_DIR=${DATA_ROOT}
 ADMIN_URL=manage-$(openssl rand -hex 4)/
 ADMIN_REQUIRE_OTP=true
 SITE_LANGUAGES=en,es
@@ -88,9 +101,7 @@ DEFAULT_FROM_EMAIL=noreply@${DOMAIN}
 RATELIMIT_IP_META_KEY=HTTP_X_FORWARDED_FOR
 SITE_NOINDEX=${SITE_NOINDEX}
 EOF
-  chmod 640 "${ENV_FILE}"
-  chown root:"${DEPLOY_USER}" "${ENV_FILE}"
-  echo "Created ${ENV_FILE} — edit secrets, then deploy."
+  echo "Created ${ENV_FILE} — edit secrets, then release."
 else
   echo "Keeping existing ${ENV_FILE}"
   # Ensure staging points at the staging settings module (idempotent upgrade).
@@ -103,13 +114,16 @@ else
     echo "Updated ${ENV_FILE} → DJANGO_SETTINGS_MODULE=config.settings.staging"
   fi
 fi
+# Always enforce readable-by-deploy (and not world-readable)
+chown root:"${DEPLOY_USER}" "${ENV_FILE}"
+chmod 640 "${ENV_FILE}"
 
 # systemd unit (shared template; instances are @production / @staging)
 UNIT_DST="/etc/systemd/system/${APP_NAME}@.service"
 sed "s/\${APP_NAME}/${APP_NAME}/g" "${SCRIPT_DIR}/systemd/app@.service.template" >"${UNIT_DST}"
 systemctl daemon-reload
 
-# Staging basic auth
+# Staging basic auth — nginx (www-data) must read the htpasswd file
 export DOMAIN APP_NAME ENV_NAME STATIC_ROOT MEDIA_ROOT
 export HTPASSWD_FILE
 if [[ "${ENV_NAME}" == "staging" ]]; then
@@ -121,9 +135,9 @@ if [[ "${ENV_NAME}" == "staging" ]]; then
       echo "Staging basic-auth password (save it): ${HTPASSWD_PASS}"
     fi
     htpasswd -b -c "${HTPASSWD_FILE}" "${HTPASSWD_USER}" "${HTPASSWD_PASS}"
-    chown root:"${DEPLOY_USER}" "${HTPASSWD_FILE}"
-    chmod 640 "${HTPASSWD_FILE}"
   fi
+  chown root:www-data "${HTPASSWD_FILE}"
+  chmod 640 "${HTPASSWD_FILE}"
 fi
 
 # Render nginx for this hostname only
@@ -170,7 +184,7 @@ Description=Backup ${APP_NAME} ${ENV_NAME}
 Type=oneshot
 Environment=APP_NAME=${APP_NAME}
 Environment=ENV_NAME=${ENV_NAME}
-Environment=DATA_DIR=/var/lib/${APP_NAME}/${ENV_NAME}
+Environment=DATA_DIR=${DATA_ROOT}
 ExecStart=/opt/${APP_NAME}/current-${ENV_NAME}/deploy/backup.sh
 User=${DEPLOY_USER}
 EOF
@@ -189,7 +203,10 @@ systemctl enable --now "${APP_NAME}-backup-${ENV_NAME}.timer"
 echo
 echo "Environment ${ENV_NAME} ready for ${DOMAIN}"
 echo "  env:     ${ENV_FILE}"
-echo "  data:    /var/lib/${APP_NAME}/${ENV_NAME}"
+echo "  data:    ${DATA_ROOT}"
 echo "  nginx:   ${NGINX_ENABLED}"
-echo "  service: ${APP_NAME}@${ENV_NAME} (enable after first deploy.sh)"
-echo "Next: edit ${ENV_FILE}, then run deploy/deploy.sh ${ENV_NAME} <git-sha>"
+echo "  service: ${APP_NAME}@${ENV_NAME} (starts after first release)"
+echo "Next: edit ${ENV_FILE}, then first-time setup (release + seed + admin + OTP):"
+echo "  sudo /opt/${APP_NAME}/bin/portfolio-setup ${ENV_NAME}"
+echo "Later releases only:"
+echo "  sudo /opt/${APP_NAME}/bin/portfolio-release ${ENV_NAME}"

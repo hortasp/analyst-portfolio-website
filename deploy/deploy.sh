@@ -2,6 +2,8 @@
 # Deploy a git SHA to one environment on the droplet.
 # Usage: deploy.sh <production|staging> <git-sha>
 #
+# Prefer the wrapper instead: sudo /opt/portfolio/bin/portfolio-release <env> [sha]
+#
 # Per-environment code symlink and gunicorn socket so staging and production
 # coexist on the same host (and alongside unrelated nginx sites).
 #
@@ -22,22 +24,28 @@ RELEASES="${APP_ROOT}/releases"
 CURRENT="${APP_ROOT}/current-${ENV_NAME}"
 RELEASE="${RELEASES}/${SHA}"
 HEALTH_URL="${HEALTH_URL:-}"
+ENV_FILE="/etc/${APP_NAME}/${ENV_NAME}.env"
+
+export PATH="/usr/local/bin:/usr/bin:/bin:${PATH:-}"
 
 if [[ ! -d "${REPO}/.git" ]]; then
   echo "Missing ${REPO}. Clone the app repo there first (bootstrap/install-env)." >&2
   exit 1
 fi
 
-# uv is installed for root in bootstrap; ensure deploy can find it.
-export PATH="/usr/local/bin:${HOME}/.local/bin:${PATH}"
-UV_BIN="$(command -v uv || true)"
-if [[ -z "${UV_BIN}" ]]; then
-  echo "uv not found on PATH. As root: curl -LsSf https://astral.sh/uv/install.sh | sh && ln -sf /root/.local/bin/uv /usr/local/bin/uv" >&2
+UV_BIN="/usr/local/bin/uv"
+if [[ ! -x "${UV_BIN}" ]]; then
+  echo "Missing /usr/local/bin/uv. As root: curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh" >&2
   exit 1
 fi
 
 if [[ ! -d "${DATA_DIR}" ]]; then
   echo "Missing ${DATA_DIR}. Run install-env.sh for ENV_NAME=${ENV_NAME} as root first." >&2
+  exit 1
+fi
+
+if [[ ! -r "${ENV_FILE}" ]]; then
+  echo "Cannot read ${ENV_FILE} (need root:deploy mode 640). Fix: sudo chown root:deploy ${ENV_FILE} && sudo chmod 640 ${ENV_FILE}" >&2
   exit 1
 fi
 
@@ -56,14 +64,20 @@ fi
 # shellcheck disable=SC1091
 source .venv/bin/activate
 "${UV_BIN}" sync --frozen --no-dev
+
 set -a
 # shellcheck disable=SC1090
-source "/etc/${APP_NAME}/${ENV_NAME}.env"
+source "${ENV_FILE}"
 set +a
 # Prefer values from the env file (staging uses config.settings.staging + DEBUG).
 DATA_DIR="${DATA_DIR:-/var/lib/${APP_NAME}/${ENV_NAME}}"
 export DATA_DIR
 export DJANGO_SETTINGS_MODULE="${DJANGO_SETTINGS_MODULE:-config.settings.prod}"
+
+if [[ -z "${DJANGO_ALLOWED_HOSTS:-}" ]]; then
+  echo "DJANGO_ALLOWED_HOSTS is empty in ${ENV_FILE}. Set it to the site hostname." >&2
+  exit 1
+fi
 
 PREVIOUS="$(readlink -f "${CURRENT}" || true)"
 if [[ -x "${RELEASE}/deploy/backup.sh" ]]; then
@@ -75,6 +89,10 @@ fi
 "${RELEASE}/.venv/bin/python" manage.py migrate --noinput
 "${RELEASE}/.venv/bin/python" manage.py compilemessages
 "${RELEASE}/.venv/bin/python" manage.py collectstatic --noinput
+
+# nginx (www-data) must read collected static
+chmod -R a+rX "${DATA_DIR}/static" 2>/dev/null || true
+chmod a+x "${DATA_DIR}" "$(dirname "${DATA_DIR}")" 2>/dev/null || true
 
 ln -sfn "${RELEASE}" "${CURRENT}"
 sudo systemctl restart "${SERVICE}"
@@ -92,7 +110,7 @@ else
   done
 
   if [[ "${ok}" -ne 1 ]]; then
-    echo "Health check failed for ${HEALTH_URL}; rolling back"
+    echo "Health check failed for ${HEALTH_URL}; rolling back" >&2
     if [[ -n "${PREVIOUS}" && -d "${PREVIOUS}" ]]; then
       ln -sfn "${PREVIOUS}" "${CURRENT}"
       sudo systemctl restart "${SERVICE}"

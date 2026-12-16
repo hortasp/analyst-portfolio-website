@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# One-command release for production or staging.
+# Usage (as root or via sudo):
+#   /opt/portfolio/bin/portfolio-release <production|staging> [git-sha]
+#
+# If SHA is omitted, uses HEAD of /opt/<app>/repo (after fetch).
+# Re-execs the deploy as the deploy user with a fixed PATH so uv is found.
+set -euo pipefail
+
+ENV_NAME="${1:?usage: portfolio-release <production|staging> [git-sha]}"
+SHA="${2:-}"
+APP_NAME="${APP_NAME:-portfolio}"
+DEPLOY_USER="${DEPLOY_USER:-deploy}"
+APP_ROOT="/opt/${APP_NAME}"
+REPO="${APP_ROOT}/repo"
+FIXED_PATH="/usr/local/bin:/usr/bin:/bin"
+
+if [[ "${ENV_NAME}" != "production" && "${ENV_NAME}" != "staging" ]]; then
+  echo "ENV must be production or staging" >&2
+  exit 1
+fi
+
+if [[ "${EUID}" -ne 0 ]]; then
+  echo "Run with sudo: sudo ${APP_ROOT}/bin/portfolio-release ${ENV_NAME}" >&2
+  exit 1
+fi
+
+if [[ ! -d "${REPO}/.git" ]]; then
+  echo "Missing ${REPO}. Run bootstrap/install-env first." >&2
+  exit 1
+fi
+
+if [[ ! -x /usr/local/bin/uv ]]; then
+  echo "Missing /usr/local/bin/uv. Re-run bootstrap or:" >&2
+  echo "  curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh" >&2
+  exit 1
+fi
+
+ENV_FILE="/etc/${APP_NAME}/${ENV_NAME}.env"
+if [[ ! -f "${ENV_FILE}" ]]; then
+  echo "Missing ${ENV_FILE}. Run install-env for ${ENV_NAME} first." >&2
+  exit 1
+fi
+
+# Derive health URL from CSRF trusted origin if HEALTH_URL unset.
+if [[ -z "${HEALTH_URL:-}" ]]; then
+  ORIGIN="$(grep -E '^DJANGO_CSRF_TRUSTED_ORIGINS=' "${ENV_FILE}" | head -1 | cut -d= -f2- | cut -d, -f1 | tr -d '"' || true)"
+  if [[ -n "${ORIGIN}" ]]; then
+    HEALTH_URL="${ORIGIN%/}/healthz"
+  fi
+fi
+
+git config --system --add safe.directory "${REPO}" 2>/dev/null || true
+
+if [[ -z "${SHA}" ]]; then
+  sudo -u "${DEPLOY_USER}" env PATH="${FIXED_PATH}" git -C "${REPO}" fetch --quiet origin || true
+  SHA="$(sudo -u "${DEPLOY_USER}" env PATH="${FIXED_PATH}" git -C "${REPO}" rev-parse HEAD)"
+fi
+
+echo "Releasing ${APP_NAME}@${ENV_NAME} @ ${SHA}"
+sudo -u "${DEPLOY_USER}" env \
+  PATH="${FIXED_PATH}" \
+  APP_NAME="${APP_NAME}" \
+  HEALTH_URL="${HEALTH_URL:-}" \
+  bash "${REPO}/deploy/deploy.sh" "${ENV_NAME}" "${SHA}"
+
+systemctl enable "${APP_NAME}@${ENV_NAME}" >/dev/null 2>&1 || true
+
+# Hint first-time setup if the DB looks empty (do not auto-seed on every release).
+CURRENT="${APP_ROOT}/current-${ENV_NAME}"
+if [[ -x "${CURRENT}/.venv/bin/python" ]]; then
+  NAV_COUNT="$(
+    sudo -u "${DEPLOY_USER}" env PATH="${FIXED_PATH}" bash -lc "
+      set -a; source '${ENV_FILE}'; set +a
+      cd '${CURRENT}'
+      .venv/bin/python -c \"import django; django.setup(); from apps.core.models import NavSection; print(NavSection.objects.count())\" 2>/dev/null || echo 0
+    "
+  )"
+  if [[ "${NAV_COUNT}" == "0" ]]; then
+    echo
+    echo "Note: ${ENV_NAME} has no content yet. Run first-time setup:"
+    echo "  sudo ${APP_ROOT}/bin/portfolio-setup ${ENV_NAME}"
+  fi
+fi
+
+echo "Done: ${APP_NAME}@${ENV_NAME}"

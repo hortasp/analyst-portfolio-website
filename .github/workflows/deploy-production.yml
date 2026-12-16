@@ -41,10 +41,8 @@ jobs:
           fingerprint: ${{ secrets.SSH_FINGERPRINT }}
           script: |
             set -euo pipefail
+            export PATH="/usr/local/bin:/usr/bin:/bin"
             export APP_NAME="${{ vars.APP_NAME }}"
             export APP_NAME="${APP_NAME:-portfolio}"
-            export ENV_NAME=production
             export HEALTH_URL="${{ vars.PRODUCTION_HEALTH_URL }}"
-            SCRIPT="/opt/${APP_NAME}/current/deploy/deploy.sh"
-            if [ ! -x "$SCRIPT" ]; then SCRIPT="/opt/${APP_NAME}/repo/deploy/deploy.sh"; fi
-            "$SCRIPT" production "${{ steps.sha.outputs.sha }}"
+            bash "/opt/${APP_NAME}/repo/deploy/deploy.sh" production "${{ steps.sha.outputs.sha }}"

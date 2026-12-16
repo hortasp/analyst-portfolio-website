@@ -35,7 +35,7 @@ Per-environment secrets:
 | Secret | Meaning |
 | --- | --- |
 | `SSH_HOST` | Droplet hostname or IP |
-| `SSH_USER` | Usually `deploy` |
+| `SSH_USER` | Must be `deploy` (runs `deploy.sh` on the droplet) |
 | `SSH_PRIVATE_KEY` | Deploy key (never commit it) |
 | `SSH_FINGERPRINT` | Host key fingerprint |
 

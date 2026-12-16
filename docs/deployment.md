@@ -2,14 +2,25 @@
 
 Templates live in `deploy/`. They contain **placeholders only** — never commit rendered configs with your domain or secrets.
 
-The layout is designed to **coexist with other sites on the same Ubuntu droplet**: each environment gets its own hostname, data directory, gunicorn unix socket, and `current-*` symlink. Bootstrap does **not** force-enable UFW or remove other nginx sites.
+The layout **coexists with other sites** on the same Ubuntu droplet: each environment gets its own hostname, data directory, gunicorn unix socket, and `current-*` symlink. Bootstrap does **not** force-enable UFW or remove other nginx sites.
+
+## Who runs what
+
+| Who | Does |
+| --- | --- |
+| **root** (once) | `bootstrap.sh` / `install-env.sh` — packages, nginx, certs, env files, systemd |
+| **you via sudo** | `portfolio-setup` (first time) / `portfolio-release` (later) |
+| **deploy** | Owns `/opt/portfolio`, runs gunicorn; GitHub Actions SSHes as this user |
+| **pedro** | Your login — use `sudo` wrappers; don’t run raw deploy guts |
 
 ## Layout on the server
 
 ```text
 /opt/portfolio/
-  repo/                    # git mirror for deploy.sh
-  releases/<sha>/          # unpacked releases (shared by SHA)
+  bin/portfolio-release    # sudo one-liner (later deploys)
+  bin/portfolio-setup      # first time: release + seed + admin + OTP
+  repo/                    # git mirror
+  releases/<sha>/
   current-production → …
   current-staging → …
 /var/lib/portfolio/production/   # DB, media, static, cache
@@ -18,135 +29,125 @@ The layout is designed to **coexist with other sites on the same Ubuntu droplet*
 /etc/portfolio/staging.env
 /etc/nginx/sites-enabled/portfolio-production
 /etc/nginx/sites-enabled/portfolio-staging
-/run/portfolio-production/gunicorn.sock
-/run/portfolio-staging/gunicorn.sock
 ```
 
-Systemd instances: `portfolio@production`, `portfolio@staging`.
+Systemd: `portfolio@production`, `portfolio@staging`.
 
-## Shared droplet: first-time setup
+## 1. First-time setup (root, once)
 
-Pick **two hostnames** that are not already used by other vhosts (check with `sudo nginx -T | grep server_name`).
-
-1. Point DNS A/AAAA for both hosts at the droplet.
-2. Clone the repo somewhere (HTTPS is fine for a public repo):
-
-```bash
-git clone https://github.com/hortasp/analyst-portfolio-website.git
-cd analyst-portfolio-website
-```
-
-3. As **root**:
+Pick two hostnames not already used (`sudo nginx -T | grep server_name`). Point DNS at the droplet, then:
 
 ```bash
 sudo -i
 export APP_NAME=portfolio
-export DOMAIN=portfolio.example.com                 # production hostname
-export STAGING_DOMAIN=portfolio-staging.example.com # optional but recommended
+export DOMAIN=portfolio.example.com
+export STAGING_DOMAIN=portfolio-staging.example.com
 export REPO_URL=https://github.com/hortasp/analyst-portfolio-website.git
-# Do NOT set MANAGE_UFW=1 on a shared box unless you intend to reconfigure UFW.
-bash /home/pedro/analyst-portfolio-website/deploy/bootstrap.sh
+# Do NOT set MANAGE_UFW=1 on a shared box.
+bash /path/to/repo/deploy/bootstrap.sh
 ```
 
-Or install one environment at a time:
+Or install one environment at a time with `deploy/install-env.sh`.
+
+## 2. Edit secrets
 
 ```bash
-export APP_NAME=portfolio REPO_URL=https://github.com/hortasp/analyst-portfolio-website.git
-export DOMAIN=portfolio.example.com ENV_NAME=production
-bash deploy/install-env.sh
-
-export DOMAIN=portfolio-staging.example.com ENV_NAME=staging
-bash deploy/install-env.sh
+sudo nano /etc/portfolio/production.env
+sudo nano /etc/portfolio/staging.env
 ```
 
-4. Edit secrets:
+Check especially:
+
+- `DJANGO_ALLOWED_HOSTS` / `DJANGO_CSRF_TRUSTED_ORIGINS` (must match the real hostname)
+- `DJANGO_SETTINGS_MODULE` — staging must be `config.settings.staging`
+- API keys, email, `ADMIN_URL`
+
+## 3. First-time setup (per environment)
+
+One command does release + seed + superuser + OTP QR:
 
 ```bash
-nano /etc/portfolio/production.env
-nano /etc/portfolio/staging.env   # SITE_NOINDEX should already be true
+sudo /opt/portfolio/bin/portfolio-setup production
+sudo /opt/portfolio/bin/portfolio-setup staging
+# or: sudo portfolio-setup production
 ```
 
-Save each file’s `ADMIN_URL`.
+It will:
 
-5. Deploy code + start services:
+1. Run a release if `current-*` is missing (migrate, compilemessages, collectstatic, restart)
+2. `load_demo` if the DB has no content yet
+3. `createsuperuser` (interactive prompts, or set `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_EMAIL`)
+4. `create_totp_device` and print the authenticator QR
 
-`portfolio@*` will fail until the first deploy creates `/opt/portfolio/current-*`.  
-`uv` must be on the system PATH (`/usr/local/bin/uv`); bootstrap links it there.  
-Read the SHA as `deploy` (or mark the repo safe) so it is not empty:
+Non-interactive example:
 
 ```bash
-sudo git config --system --add safe.directory /opt/portfolio/repo
-SHA=$(sudo -u deploy git -C /opt/portfolio/repo rev-parse HEAD)
-echo "Deploying $SHA"
-
-sudo -u deploy env APP_NAME=portfolio \
-  HEALTH_URL=https://portfolio.example.com/healthz \
-  /opt/portfolio/repo/deploy/deploy.sh production "$SHA"
-sudo systemctl enable --now portfolio@production
-
-sudo -u deploy env APP_NAME=portfolio \
-  HEALTH_URL=https://portfolio-staging.example.com/healthz \
-  /opt/portfolio/repo/deploy/deploy.sh staging "$SHA"
-sudo systemctl enable --now portfolio@staging
+ADMIN_USERNAME=pedro ADMIN_PASSWORD='…' ADMIN_EMAIL=you@example.com \
+  sudo -E portfolio-setup staging
 ```
 
-6. Seed **each** environment once (separate databases):
+Recreate OTP later: `REPLACE_OTP=1 ADMIN_USERNAME=pedro sudo -E portfolio-setup staging`
+
+Django shell / any other management command:
 
 ```bash
-cd /opt/portfolio/current-production
-set -a; source /etc/portfolio/production.env; set +a
-.venv/bin/python manage.py load_demo
-.venv/bin/python manage.py createsuperuser
-.venv/bin/python manage.py create_totp_device <username>
+sudo -u deploy bash -lc '
+  cd /opt/portfolio/current-staging
+  set -a; source /etc/portfolio/staging.env; set +a
+  .venv/bin/python manage.py shell
+'
+```
 
-cd /opt/portfolio/current-staging
-set -a; source /etc/portfolio/staging.env; set +a
-.venv/bin/python manage.py load_demo
-.venv/bin/python manage.py createsuperuser
+## 4. Ongoing deploys
+
+**Preferred:** push to `develop` (staging) or merge to `main` (production). GitHub Actions SSHes as `deploy` and runs `deploy.sh` (migrate, messages, static, restart).
+
+**Manual:**
+
+```bash
+sudo portfolio-release staging
+sudo portfolio-release production
+```
+
+Pull latest into the mirror first if needed:
+
+```bash
+sudo -u deploy git -C /opt/portfolio/repo fetch origin
+sudo -u deploy git -C /opt/portfolio/repo checkout main   # or develop
+sudo -u deploy git -C /opt/portfolio/repo pull --ff-only
+sudo portfolio-release production
 ```
 
 ### Staging: basic auth + Django DEBUG
 
-Staging is meant to be private:
-
-1. **Nginx HTTP basic auth** (`.htaccess`-style) via `staging.conf.template` and `/etc/portfolio/staging.htpasswd`.  
-   Password is printed the first time `install-env.sh` runs for staging (or set `HTPASSWD_USER` / `HTPASSWD_PASS`).  
-   Reset later: `sudo htpasswd /etc/portfolio/staging.htpasswd staging`  
-   `/healthz` is exempt so deploy health checks still work without credentials.
-2. **`DJANGO_SETTINGS_MODULE=config.settings.staging`** → `DEBUG=True` and `SITE_NOINDEX=true`, still behind TLS + basic auth.  
-   Production keeps `config.settings.prod` with `DEBUG=False`.
-
-If staging was bootstrapped before this existed, on the droplet:
-
-```bash
-# Point Django at staging settings
-sudo sed -i 's|^DJANGO_SETTINGS_MODULE=.*|DJANGO_SETTINGS_MODULE=config.settings.staging|' /etc/portfolio/staging.env
-
-# Refresh nginx (basic auth) + htpasswd after pulling this commit into /opt/portfolio/repo
-sudo -i
-export DOMAIN=portfolio-staging.example.com ENV_NAME=staging APP_NAME=portfolio
-# optional: HTPASSWD_USER=staging HTPASSWD_PASS='your-password'
-bash /opt/portfolio/repo/deploy/install-env.sh
-```
-
-Then redeploy staging and `systemctl restart portfolio@staging`.
+1. Nginx HTTP basic auth via `staging.conf.template` and `/etc/portfolio/staging.htpasswd` (password printed on first `install-env`). Reset: `sudo htpasswd /etc/portfolio/staging.htpasswd staging`. `/healthz` is exempt for deploy probes.
+2. `DJANGO_SETTINGS_MODULE=config.settings.staging` → `DEBUG=True`, `SITE_NOINDEX=true`.
 
 ## What the scripts do
 
 | File | Role |
 | --- | --- |
-| `bootstrap.sh` | Install packages; call `install-env` for production (+ staging if `STAGING_DOMAIN` set). Shared-host safe (no UFW force, no deleting other sites). |
-| `install-env.sh` | One env: dirs, env file, systemd unit, nginx vhost for **that hostname only**, certbot, backup timer. |
-| `nginx/site.http.conf.template` | HTTP-only vhost until certificates exist. |
-| `nginx/site.conf.template` | Production TLS vhost. |
-| `nginx/staging.conf.template` | Staging TLS + basic auth + `noindex`. |
-| `systemd/app@.service.template` | Per-instance working dir + socket (`current-%i`, `portfolio-%i`). |
-| `deploy.sh` | Release → migrate → compilemessages → collectstatic → `current-$ENV` → restart → health check. |
-| `backup.sh` | SQLite `.backup` + media tarball. |
+| `bootstrap.sh` | Packages + `install-env` for production (+ staging if `STAGING_DOMAIN` set) |
+| `install-env.sh` | One env: dirs, env file, systemd, nginx, certbot, backup timer, installs `portfolio-release` |
+| `portfolio-release` | Root wrapper: resolve SHA, run deploy as `deploy` user |
+| `portfolio-setup` | First time: release (if needed) + load_demo + createsuperuser + OTP QR |
+| `deploy.sh` | Release → migrate → compilemessages → collectstatic → symlink → restart → health check |
+| `nginx/*.template` | Production TLS / staging TLS+auth / HTTP until certs |
+| `systemd/app@.service.template` | Per-instance `current-%i` + socket |
+| `backup.sh` | SQLite + media backup |
 
 ## GitHub Actions
 
-Same as before: Environment secrets for SSH, plus:
+Environment secrets (`staging` / `production`):
+
+| Secret | Meaning |
+| --- | --- |
+| `SSH_HOST` | Droplet hostname or IP |
+| `SSH_USER` | **`deploy`** |
+| `SSH_PRIVATE_KEY` | Deploy user’s private key |
+| `SSH_FINGERPRINT` | Host key fingerprint |
+
+Repository variables:
 
 | Variable | Example |
 | --- | --- |
@@ -154,6 +155,8 @@ Same as before: Environment secrets for SSH, plus:
 | `STAGING_HEALTH_URL` | `https://portfolio-staging.example.com/healthz` |
 | `STAGING_ENABLED` | `true` when staging is ready |
 | `APP_NAME` | `portfolio` |
+
+See also [branching.md](branching.md).
 
 ## Dedicated empty droplet
 

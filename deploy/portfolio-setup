@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+# First-time app setup for one environment: release (if needed), seed, admin, OTP.
+# Usage (as root or via sudo):
+#   /opt/portfolio/bin/portfolio-setup <production|staging> [git-sha]
+#
+# Interactive by default (createsuperuser prompts). Non-interactive:
+#   ADMIN_USERNAME=me ADMIN_PASSWORD='…' ADMIN_EMAIL=me@example.com \
+#     sudo -E portfolio-setup staging
+#
+# Recreate OTP QR: REPLACE_OTP=1 sudo -E ADMIN_USERNAME=me portfolio-setup staging
+set -euo pipefail
+
+ENV_NAME="${1:?usage: portfolio-setup <production|staging> [git-sha]}"
+SHA="${2:-}"
+APP_NAME="${APP_NAME:-portfolio}"
+DEPLOY_USER="${DEPLOY_USER:-deploy}"
+APP_ROOT="/opt/${APP_NAME}"
+CURRENT="${APP_ROOT}/current-${ENV_NAME}"
+ENV_FILE="/etc/${APP_NAME}/${ENV_NAME}.env"
+FIXED_PATH="/usr/local/bin:/usr/bin:/bin"
+RELEASE_BIN="${APP_ROOT}/bin/portfolio-release"
+
+if [[ "${ENV_NAME}" != "production" && "${ENV_NAME}" != "staging" ]]; then
+  echo "ENV must be production or staging" >&2
+  exit 1
+fi
+
+if [[ "${EUID}" -ne 0 ]]; then
+  echo "Run with sudo: sudo ${APP_ROOT}/bin/portfolio-setup ${ENV_NAME}" >&2
+  exit 1
+fi
+
+if [[ ! -f "${ENV_FILE}" ]]; then
+  echo "Missing ${ENV_FILE}. Run install-env / bootstrap first." >&2
+  exit 1
+fi
+
+# Prefer installed release wrapper; fall back to repo copy during bootstrap.
+if [[ ! -x "${RELEASE_BIN}" ]]; then
+  RELEASE_BIN="$(cd "$(dirname "$0")" && pwd)/portfolio-release"
+fi
+
+py_eval() {
+  local code="$1"
+  sudo -u "${DEPLOY_USER}" env PATH="${FIXED_PATH}" bash -lc "
+    set -a; source '${ENV_FILE}'; set +a
+    cd '${CURRENT}'
+    .venv/bin/python -c ${code@Q}
+  "
+}
+
+run_manage() {
+  sudo -u "${DEPLOY_USER}" env PATH="${FIXED_PATH}" bash -lc "
+    set -a; source '${ENV_FILE}'; set +a
+    cd '${CURRENT}'
+    .venv/bin/python manage.py $(printf '%q ' "$@")
+  "
+}
+
+# 1) Ensure code is released
+if [[ ! -x "${CURRENT}/.venv/bin/python" ]]; then
+  echo "==> No current-${ENV_NAME} yet — releasing first"
+  if [[ -n "${SHA}" ]]; then
+    bash "${RELEASE_BIN}" "${ENV_NAME}" "${SHA}"
+  else
+    bash "${RELEASE_BIN}" "${ENV_NAME}"
+  fi
+else
+  echo "==> Using existing ${CURRENT}"
+fi
+
+# 2) Seed demo content if empty
+NAV_COUNT="$(py_eval 'import django; django.setup(); from apps.core.models import NavSection; print(NavSection.objects.count())' 2>/dev/null || echo 0)"
+if [[ "${NAV_COUNT}" == "0" ]]; then
+  echo "==> Seeding demo content (load_demo)"
+  run_manage load_demo
+else
+  echo "==> Content already present (NavSection count=${NAV_COUNT}); skipping load_demo"
+fi
+
+# 3) Superuser
+USER_COUNT="$(py_eval 'import django; django.setup(); from django.contrib.auth import get_user_model; print(get_user_model().objects.filter(is_superuser=True).count())' 2>/dev/null || echo 0)"
+
+ADMIN_USERNAME="${ADMIN_USERNAME:-}"
+if [[ "${USER_COUNT}" == "0" ]]; then
+  echo "==> Creating superuser"
+  if [[ -n "${ADMIN_USERNAME}" && -n "${ADMIN_PASSWORD:-}" ]]; then
+    sudo -u "${DEPLOY_USER}" env PATH="${FIXED_PATH}" \
+      DJANGO_SUPERUSER_USERNAME="${ADMIN_USERNAME}" \
+      DJANGO_SUPERUSER_PASSWORD="${ADMIN_PASSWORD}" \
+      DJANGO_SUPERUSER_EMAIL="${ADMIN_EMAIL:-admin@localhost}" \
+      bash -lc "
+        set -a; source '${ENV_FILE}'; set +a
+        cd '${CURRENT}'
+        .venv/bin/python manage.py createsuperuser --noinput
+      "
+  else
+    echo "    (interactive — enter username, email, password)"
+    run_manage createsuperuser
+    if [[ -z "${ADMIN_USERNAME}" ]]; then
+      read -r -p "Username you just created (for OTP): " ADMIN_USERNAME
+    fi
+  fi
+else
+  echo "==> Superuser already exists; skipping createsuperuser"
+  if [[ -z "${ADMIN_USERNAME}" ]]; then
+    ADMIN_USERNAME="$(py_eval 'import django; django.setup(); from django.contrib.auth import get_user_model; print(get_user_model().objects.filter(is_superuser=True).order_by("id").values_list("username", flat=True).first() or "")')"
+  fi
+fi
+
+if [[ -z "${ADMIN_USERNAME}" ]]; then
+  echo "No admin username; skip OTP." >&2
+  exit 0
+fi
+
+# 4) TOTP device + QR
+OTP_COUNT="$(
+  sudo -u "${DEPLOY_USER}" env PATH="${FIXED_PATH}" ADMIN_USERNAME="${ADMIN_USERNAME}" bash -lc "
+    set -a; source '${ENV_FILE}'; set +a
+    cd '${CURRENT}'
+    .venv/bin/python -c \"
+import django, os
+django.setup()
+from django.contrib.auth import get_user_model
+from django_otp.plugins.otp_totp.models import TOTPDevice
+u = get_user_model().objects.filter(username=os.environ['ADMIN_USERNAME']).first()
+print(TOTPDevice.objects.filter(user=u).count() if u else 0)
+\"
+  "
+)"
+
+echo "==> TOTP for user '${ADMIN_USERNAME}'"
+if [[ "${OTP_COUNT}" != "0" && "${REPLACE_OTP:-0}" != "1" ]]; then
+  echo "    Device already exists. Recreate with:"
+  echo "      REPLACE_OTP=1 ADMIN_USERNAME=${ADMIN_USERNAME} sudo -E ${APP_ROOT}/bin/portfolio-setup ${ENV_NAME}"
+else
+  if [[ "${REPLACE_OTP:-0}" == "1" ]]; then
+    run_manage create_totp_device "${ADMIN_USERNAME}" --replace
+  else
+    run_manage create_totp_device "${ADMIN_USERNAME}"
+  fi
+fi
+
+ADMIN_URL="$(grep -E '^ADMIN_URL=' "${ENV_FILE}" | head -1 | cut -d= -f2- || echo 'admin/')"
+ORIGIN="$(grep -E '^DJANGO_CSRF_TRUSTED_ORIGINS=' "${ENV_FILE}" | head -1 | cut -d= -f2- | cut -d, -f1 | tr -d '"' || true)"
+echo
+echo "Setup complete for ${ENV_NAME}."
+echo "  Admin: ${ORIGIN%/}/${ADMIN_URL#/}"
+echo "  User:  ${ADMIN_USERNAME}"
+echo "  Scan the QR above in your authenticator app (ADMIN_REQUIRE_OTP is on)."

@@ -45,12 +45,12 @@ apt-get install -y --no-install-recommends \
 # Optional hardening packages — install if missing, do not reconfigure UFW by default.
 apt-get install -y --no-install-recommends fail2ban ufw || true
 
-# Install uv system-wide so the deploy user can run deploy.sh.
+# Install uv system-wide so the deploy user can run releases.
 if [[ ! -x /usr/local/bin/uv ]]; then
-  curl -LsSf https://astral.sh/uv/install.sh | sh
-  ln -sf /root/.local/bin/uv /usr/local/bin/uv
+  curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh
+  chmod a+rx /usr/local/bin/uv /usr/local/bin/uvx 2>/dev/null || chmod a+rx /usr/local/bin/uv
 fi
-command -v uv >/dev/null || { echo "uv install failed" >&2; exit 1; }
+/usr/local/bin/uv --version >/dev/null || { echo "uv install failed" >&2; exit 1; }
 
 mkdir -p /var/www/certbot
 
@@ -85,15 +85,18 @@ if [[ -n "${STAGING_DOMAIN}" ]]; then
 fi
 echo "Other nginx sites in sites-enabled were left alone."
 echo
-echo "Deploy an environment (example: production):"
-echo "  SHA=\$(git -C /opt/${APP_NAME}/repo rev-parse HEAD)"
-echo "  sudo -u ${DEPLOY_USER} env APP_NAME=${APP_NAME} \\"
-echo "    HEALTH_URL=https://${PROD_DOMAIN}/healthz \\"
-echo "    /opt/${APP_NAME}/repo/deploy/deploy.sh production \"\$SHA\""
-echo "  sudo systemctl start ${APP_NAME}@production"
-echo
-echo "Seed production once:"
-echo "  cd /opt/${APP_NAME}/current-production"
-echo "  set -a; source /etc/${APP_NAME}/production.env; set +a"
-echo "  .venv/bin/python manage.py load_demo"
-echo "  .venv/bin/python manage.py createsuperuser"
+echo "1. Edit secrets:"
+echo "     nano /etc/${APP_NAME}/production.env"
+if [[ -n "${STAGING_DOMAIN}" ]]; then
+  echo "     nano /etc/${APP_NAME}/staging.env"
+fi
+echo "2. First-time setup each env (release + seed + createsuperuser + OTP QR):"
+echo "     sudo /opt/${APP_NAME}/bin/portfolio-setup production"
+if [[ -n "${STAGING_DOMAIN}" ]]; then
+  echo "     sudo /opt/${APP_NAME}/bin/portfolio-setup staging"
+fi
+echo "3. Later releases only:"
+echo "     sudo /opt/${APP_NAME}/bin/portfolio-release production"
+if [[ -n "${STAGING_DOMAIN}" ]]; then
+  echo "     sudo /opt/${APP_NAME}/bin/portfolio-release staging"
+fi

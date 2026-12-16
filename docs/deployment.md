@@ -154,7 +154,7 @@ Repository variables:
 | --- | --- |
 | `PRODUCTION_HEALTH_URL` | `https://portfolio.example.com/healthz` |
 | `STAGING_HEALTH_URL` | `https://portfolio-staging.example.com/healthz` |
-| `STAGING_ENABLED` | `true` when staging is ready |
+| `STAGING_ENABLED` | Set `false` to pause staging deploys (otherwise they run) |
 | `APP_NAME` | `portfolio` |
 
 See also [branching.md](branching.md).

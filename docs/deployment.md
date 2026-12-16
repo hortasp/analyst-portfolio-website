@@ -2,6 +2,8 @@
 
 Templates live in `deploy/`. They contain **placeholders only** — never commit rendered configs with your domain or secrets.
 
+<!-- deploy-verify: touch to confirm staging CI → droplet -->
+
 The layout **coexists with other sites** on the same Ubuntu droplet: each environment gets its own hostname, data directory, gunicorn unix socket, and `current-*` symlink. Bootstrap does **not** force-enable UFW or remove other nginx sites.
 
 ## Who runs what

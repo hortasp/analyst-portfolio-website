@@ -160,7 +160,10 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 MEDIA_URL = "/media/"
 MEDIA_ROOT = Path(env("MEDIA_ROOT", str(DATA_DIR / "media")))
 STUDY_MAX_UPLOAD_MB = env_int("STUDY_MAX_UPLOAD_MB", 25)
-FILE_UPLOAD_PERMISSIONS = 0o640
+# World-readable so nginx (www-data) can serve /media/ from disk.
+# 0o640 leaves uploads readable only by the app user/group → broken images in prod.
+FILE_UPLOAD_PERMISSIONS = 0o644
+FILE_UPLOAD_DIRECTORY_PERMISSIONS = 0o755
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

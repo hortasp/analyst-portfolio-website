@@ -57,7 +57,7 @@ mkdir -p "/opt/${APP_NAME}/bin" "${DATA_ROOT}"/{media,cache,static} \
 chown -R "${DEPLOY_USER}:${DEPLOY_USER}" "/opt/${APP_NAME}" "/var/lib/${APP_NAME}" "/var/backups/${APP_NAME}"
 # nginx must traverse to static/; keep deploy ownership of contents
 chmod a+x "/var/lib/${APP_NAME}" "${DATA_ROOT}"
-chmod -R a+rX "${STATIC_ROOT}" 2>/dev/null || true
+chmod -R a+rX "${STATIC_ROOT}" "${MEDIA_ROOT}" 2>/dev/null || true
 
 # sudoers for this app only
 cat >"/etc/sudoers.d/${APP_NAME}" <<EOF

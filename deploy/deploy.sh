@@ -90,8 +90,8 @@ fi
 "${RELEASE}/.venv/bin/python" manage.py compilemessages
 "${RELEASE}/.venv/bin/python" manage.py collectstatic --noinput
 
-# nginx (www-data) must read collected static
-chmod -R a+rX "${DATA_DIR}/static" 2>/dev/null || true
+# nginx (www-data) must read collected static and uploaded media
+chmod -R a+rX "${DATA_DIR}/static" "${DATA_DIR}/media" 2>/dev/null || true
 chmod a+x "${DATA_DIR}" "$(dirname "${DATA_DIR}")" 2>/dev/null || true
 
 ln -sfn "${RELEASE}" "${CURRENT}"

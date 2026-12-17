@@ -130,8 +130,29 @@ main.container { flex: 1; padding-block: var(--space-6) var(--space-8); }
 /* Hero / home */
 .hero__ornament {
   position: absolute; z-index: 0; pointer-events: none; color: var(--color-primary);
-  grid-column: 1 / -1; grid-row: 1 / -1; justify-self: end; align-self: start;
-  width: min(11rem, 30%); height: auto; aspect-ratio: 200 / 88;
+  inset-block-start: -0.35rem; inset-inline-end: -0.5rem;
+  width: min(15.5rem, 42%); height: auto; aspect-ratio: 240 / 160;
+  opacity: 0.92;
+}
+.hero__ornament .ornament__sq--light {
+  fill: color-mix(in srgb, var(--color-primary) 7%, var(--color-bg));
+}
+.hero__ornament .ornament__sq--dark {
+  fill: color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+html[data-theme="dark"] .hero__ornament .ornament__sq--light {
+  fill: color-mix(in srgb, var(--color-primary) 14%, var(--color-bg));
+}
+html[data-theme="dark"] .hero__ornament .ornament__sq--dark {
+  fill: color-mix(in srgb, var(--color-primary) 28%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] .hero__ornament .ornament__sq--light {
+    fill: color-mix(in srgb, var(--color-primary) 14%, var(--color-bg));
+  }
+  html[data-theme="auto"] .hero__ornament .ornament__sq--dark {
+    fill: color-mix(in srgb, var(--color-primary) 28%, transparent);
+  }
 }
 .hero__main, .hero__bio, .hero__actions { position: relative; z-index: 1; }
 .hero {
@@ -142,6 +163,7 @@ main.container { flex: 1; padding-block: var(--space-6) var(--space-8); }
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--border);
+  overflow: hidden;
 }
 .hero--compact {
   gap: var(--space-3); margin-bottom: var(--space-5);
@@ -524,11 +546,24 @@ body.has-search-dock .agent-fab {
 }
 .collapse-more:hover { color: var(--color-primary); border-color: var(--color-primary); }
 
-@media (max-width: 780px) {
-  .hero__ornament { display: none; }
+@media (max-width: 900px) {
+  .hero__ornament {
+    width: min(12rem, 38%);
+    opacity: 0.75;
+    inset-inline-end: -1rem;
+  }
 }
-@media (min-width: 781px) {
-  .hero__main { padding-inline-end: min(12rem, 34%); }
+@media (max-width: 640px) {
+  .hero__ornament {
+    width: min(9.5rem, 48%);
+    opacity: 0.55;
+    inset-block-start: -0.75rem;
+    inset-inline-end: -1.25rem;
+  }
+  .hero__ornament .ornament__piece { opacity: 0.9; }
+}
+@media (min-width: 641px) {
+  .hero__main { padding-inline-end: min(14rem, 38%); }
 }
 @media (max-width: 720px) {
   .nav-toggle { display: inline-flex; min-height: 2.5rem; min-width: 2.5rem; }

@@ -11,6 +11,7 @@ if not SECRET_KEY or len(SECRET_KEY) < 40:
 # Visible error pages for debugging — only safe because staging is basic-auth gated in nginx.
 DEBUG = True
 SITE_NOINDEX = True
+IS_STAGING = True
 
 # Same TLS / proxy assumptions as production (nginx terminates TLS).
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

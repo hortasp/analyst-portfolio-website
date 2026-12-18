@@ -189,6 +189,7 @@ if env("RATELIMIT_IP_META_KEY"):
 RATELIMIT_VIEW = "apps.core.views.ratelimited"
 
 SITE_NOINDEX = env_bool("SITE_NOINDEX", False)
+IS_STAGING = False
 
 # Always-on attribution for the open-source shell (not admin- or env-configurable).
 PROJECT_SOURCE_URL = "https://github.com/hortasp/analyst-portfolio-website"
